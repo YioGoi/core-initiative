@@ -14,6 +14,8 @@ For Cookie's independent design studio concept, run `pnpm dev:cookie` and open h
 
 For Tool’s software and systems studio, run `pnpm dev:tool` and open http://localhost:3003/nl. Its [guide](../tool-site/README.md) covers the phase instrument, mobile workflow, depth study and local contact preview.
 
+For Agent’s AI studio prototype, run `pnpm dev:agent` and open http://localhost:3004/nl. Its [guide](../agent-site/README.md) covers the aperture, selectable workflow illustration, AI Team reference and human-handoff motion.
+
 Before starting a task, read the [contribution workflow](../CONTRIBUTING.md). Work on a task branch and open a PR to `main`. In the current one-maintainer phase, the author can merge after required checks pass and review conversations are resolved. Once shared review is activated, a different human collaborator must approve it before merge.
 
 ## First tour
