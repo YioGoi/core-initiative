@@ -1,0 +1,49 @@
+# Agent
+
+A local, multilingual AI studio prototype in the Core Initiative family. Agent owns its mineral palette, typography, aperture geometry and motion; it does not reuse the visual styling of Construct, Cookie or Tool.
+
+## Run
+
+From the repository root:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev:agent
+```
+
+Open http://localhost:3004/nl. English and Turkish are available at `/en` and `/tr`. The root route redirects to Dutch. No service account or configuration is required.
+
+## Prototype scope
+
+- A dimensional aperture opens with native scrolling.
+- An illustrative workflow switches between research, operations and engineering. These examples run entirely in the browser; no model, tool or external API is invoked.
+- The AI Team section links to Yiğit Doğan’s portfolio and states the product’s current verification scope. Its process illustration is not a screenshot or live monitor.
+- A handoff study collects several surfaces behind a review document.
+- A Core family directory, language disclosure and local contact preview complete the first visitor journey.
+
+The form reuses the established draft/preview behavior. With no `NEXT_PUBLIC_CONTACT_EMAIL`, it only previews and copies the visitor’s message. An optional recipient opens an email-app draft. The site does not send, store or confirm delivery of enquiries. The shared ASP.NET Core integration remains future work.
+
+## Motion and accessibility
+
+Semantic content is server-rendered. A small client wrapper enhances the three scenes on viewports at least 600px high with normal text sizing and no reduced-motion preference. Narrow viewports retain dedicated depth compositions. Enlarged text, expanded text spacing and short viewports use document-flow layouts. Native scrolling and keyboard navigation are not intercepted. The animation frame loop runs while scroll interpolation is settling; listeners, observers and frames are cleaned up on unmount.
+
+The scene illustrations use native CSS and SVG. Decorative layers are hidden from assistive technology; the meaningful workflow labels remain text. Workflow choices are ordinary buttons with pressed states. They do not execute tasks.
+
+## Files
+
+- `src/lib/content.ts`: typed Dutch, English and Turkish copy.
+- `src/app/[locale]/page.tsx`: page content, metadata and structured data.
+- `src/app/globals.css`: independent brand tokens and responsive scene layouts.
+- `src/components/motion-experience.tsx`: scroll enhancement and lifecycle.
+- `src/components/workflow-study.tsx`: illustrative workflow selection.
+- `src/components/contact-form.tsx`: local message preview / email draft.
+
+## Fonts and assets
+
+Archivo and Source Sans 3 are self-hosted as compressed WOFF2 variable fonts from the official [Google Fonts repository](https://github.com/google/fonts), with their SIL Open Font Licenses included alongside the files. A licensed IBM Plex Mono file is used only for the generated sharing image. All aperture, workflow and document artwork is made in CSS/SVG; no stock images, client logos, performance claims or fictional customer testimonials are used.
+
+## Validation and publication
+
+Run `pnpm check` from the root. Canonical and language alternates, localized sharing images, WebSite/WebPage structured data, robots and sitemap are configured. Development, preview environments and loopback origins are marked noindex. The public origin defaults to `https://agent.coreinitiative.nl`; it is a target configuration, not evidence that the site has been published.
+
+See [the engineering review](REVIEW.md) for the tested accessibility, reflow, motion, metadata and dependency scope. Production deployment, a native screen-reader/device matrix and real contact delivery remain separate work.

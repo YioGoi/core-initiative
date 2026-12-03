@@ -3,6 +3,7 @@ packages:
   - construct-site
   - cookie-site
   - tool-site
+  - agent-site
   - common
 
 onlyBuiltDependencies:
