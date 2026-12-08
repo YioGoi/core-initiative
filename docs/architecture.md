@@ -2,9 +2,9 @@
 
 ## Implemented
 
-One monorepo contains independent Next.js applications and shared configuration. Construct has a multilingual web studio frontend; Cookie has a multilingual design studio concept; Core remains an unstyled starter. Tool has a local-only software studio prototype with its own phase and layered-system motion language. Agent has a local AI studio prototype with aperture, selectable workflow and human-handoff scenes. Reflection and Spoon applications have not been created.
+One monorepo contains independent Next.js applications and shared configuration. Construct has a multilingual web studio frontend; Cookie has a multilingual design studio concept; Core remains an unstyled starter. Tool has a local-only software studio prototype with its own phase and layered-system motion language. Agent has a local AI studio prototype with aperture, selectable workflow and human-handoff scenes. Reflection has a local visibility studio prototype with a broad parallax landscape and fictional product/search/AI studies. Spoon has not been created.
 
-The page and scene markup are server-rendered. Small client components enhance scrolling, the elastic footer and the contact forms. Each brand owns its design tokens and local components. Native scrolling, reduced-motion support and cleanup of animation/input handlers are part of the current implementation. Cookie, Tool and Agent have dedicated mobile motion layouts. Reduced-motion preferences, short viewports and enlarged text retain complete static compositions.
+The page and scene markup are server-rendered. Small client components enhance scrolling, the elastic footer and the contact forms. Each brand owns its design tokens and local components. Native scrolling, reduced-motion support and cleanup of animation/input handlers are part of the current implementation. Cookie, Tool, Agent and Reflection have dedicated mobile motion layouts. Reduced-motion preferences, short viewports and enlarged text retain complete static compositions.
 
 ```mermaid
 flowchart TD
@@ -13,6 +13,8 @@ flowchart TD
     Cookie["Cookie / Next.js design studio"] --> Config
     Tool["Tool / Next.js software studio"] --> Config
     Agent["Agent / Next.js AI studio"] --> Config
+    Reflection["Reflection / Next.js visibility studio"] --> Config
+    Reflection --> ReflectionPreview["Local message preview / current"]
     Agent --> AgentPreview["Local message preview / current"]
     Tool --> ToolPreview["Local message preview / current"]
     Cookie --> CookiePreview["Local message preview / current"]
@@ -48,4 +50,4 @@ Each brand controls its fonts, palette, spacing, composition and motion. A share
 
 Mind Palace and AI Team link to their actual portfolio entries with attribution to their maker. The fictional ceramics and instrument concepts are labelled separately from real products.
 
-Canonical URLs, reciprocal language alternates, localized sharing cards, WebSite/WebPage structured data, robots and the sitemap are implemented in Construct, Cookie, Tool and Agent. Visibility measurement and original service content remain ongoing work; connecting the brands is not treated as a ranking guarantee.
+Canonical URLs, reciprocal language alternates, localized sharing cards, WebSite/WebPage structured data, robots and the sitemap are implemented in Construct, Cookie, Tool, Agent and Reflection. Visibility measurement and original service content remain ongoing work; connecting the brands is not treated as a ranking guarantee.

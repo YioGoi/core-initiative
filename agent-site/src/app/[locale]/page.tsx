@@ -8,6 +8,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { ContactForm } from "@/components/contact-form";
 import { MotionExperience } from "@/components/motion-experience";
 import { WorkflowStudy } from "@/components/workflow-study";
+import { CircuitFooter } from "@/components/circuit-footer";
 
 type Props = { params: Promise<{ locale: string }> };
 const ogLocales = { nl: "nl_NL", en: "en_GB", tr: "tr_TR" };
@@ -65,6 +66,6 @@ export default async function Page({ params }: Props) {
 
       <section className="contact wrap" id="contact" aria-labelledby="contact-title"><div className="contact-copy"><p className="eyebrow">{c.contact.label}</p><h2 id="contact-title">{c.contact.title}</h2><p>{c.contact.description}</p><AgentMark className="contact-mark" /></div><ContactForm copy={c.contact} locale={locale} /></section>
     </main>
-    <footer className="agent-footer wrap"><div className="footer-top"><p>{c.footer.line}</p><a className="text-link" href="#top">{c.footer.back}</a></div><div className="footer-wordmark" aria-hidden="true"><span>ag</span><span className="footer-slit" /><span>ent</span><AgentMark /></div><div className="footer-bottom"><a href={`${brands.core.origin}/${locale}`}>Agent by Core Initiative</a><span>{c.footer.rights}</span><span>{c.footer.prototype}</span></div></footer>
+    <footer className="agent-footer wrap"><div className="footer-top"><p>{c.footer.line}</p><a className="text-link" href="#top">{c.footer.back}</a></div><div className="footer-wordmark" aria-hidden="true"><span>ag</span><span className="footer-slit" /><span>ent</span><AgentMark /></div><CircuitFooter/><div className="footer-bottom"><a href={`${brands.core.origin}/${locale}`}>Agent by Core Initiative</a><span>{c.footer.rights}</span><span>{c.footer.prototype}</span></div></footer>
   </MotionExperience>;
 }
