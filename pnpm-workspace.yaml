@@ -4,6 +4,7 @@ packages:
   - cookie-site
   - tool-site
   - agent-site
+  - reflection-site
   - common
 
 onlyBuiltDependencies:

@@ -20,12 +20,15 @@ Open http://localhost:3004/nl. English and Turkish are available at `/en` and `/
 - The AI Team section links to Yiğit Doğan’s portfolio and states the product’s current verification scope. Its process illustration is not a screenshot or live monitor.
 - A handoff study collects several surfaces behind a review document.
 - A Core family directory, language disclosure and local contact preview complete the first visitor journey.
+- At the native page bottom, a decorative circuit chamber opens beneath the Agent wordmark. Layered data blocks, travelling signals and abstract paired-state orbits connect briefly, then the chamber closes. It is an illustration, not a live system or a quantum-computing capability claim.
 
 The form reuses the established draft/preview behavior. With no `NEXT_PUBLIC_CONTACT_EMAIL`, it only previews and copies the visitor’s message. An optional recipient opens an email-app draft. The site does not send, store or confirm delivery of enquiries. The shared ASP.NET Core integration remains future work.
 
 ## Motion and accessibility
 
 Semantic content is server-rendered. A small client wrapper enhances the three scenes on viewports at least 600px high with normal text sizing and no reduced-motion preference. Narrow viewports retain dedicated depth compositions. Enlarged text, expanded text spacing and short viewports use document-flow layouts. Native scrolling and keyboard navigation are not intercepted. The animation frame loop runs while scroll interpolation is settling; listeners, observers and frames are cleaned up on unmount.
+
+The footer chamber uses a bounded canvas sequence with a capped pixel ratio. Its reveal follows the bottom edge only while active; upward wheel input or native upward scrolling releases bottom-following and pauses the chamber without shrinking the document underneath the visitor. Returning to the bottom finishes the closure; leaving the footer rearms the reveal. Reduced motion, enlarged text, expanded spacing and short viewports skip this decorative sequence. The loop pauses offscreen and in hidden tabs; all listeners and observers are cleaned up.
 
 The scene illustrations use native CSS and SVG. Decorative layers are hidden from assistive technology; the meaningful workflow labels remain text. Workflow choices are ordinary buttons with pressed states. They do not execute tasks.
 
@@ -37,6 +40,7 @@ The scene illustrations use native CSS and SVG. Decorative layers are hidden fro
 - `src/components/motion-experience.tsx`: scroll enhancement and lifecycle.
 - `src/components/workflow-study.tsx`: illustrative workflow selection.
 - `src/components/contact-form.tsx`: local message preview / email draft.
+- `src/components/circuit-footer.tsx`: decorative circuit field and native-bottom reveal lifecycle.
 
 ## Fonts and assets
 

@@ -16,6 +16,8 @@ For Tool’s software and systems studio, run `pnpm dev:tool` and open http://lo
 
 For Agent’s AI studio prototype, run `pnpm dev:agent` and open http://localhost:3004/nl. Its [guide](../agent-site/README.md) covers the aperture, selectable workflow illustration, AI Team reference and human-handoff motion.
 
+For Reflection’s visibility studio prototype, run `pnpm dev:reflection` and open http://localhost:3005/nl. Its [guide](../reflection-site/README.md) explains the panoramic product scene, three-perspective example and independent visual direction.
+
 Before starting a task, read the [contribution workflow](../CONTRIBUTING.md). Work on a task branch and open a PR to `main`. In the current one-maintainer phase, the author can merge after required checks pass and review conversations are resolved. Once shared review is activated, a different human collaborator must approve it before merge.
 
 ## First tour

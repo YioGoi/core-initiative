@@ -9,8 +9,9 @@ A monorepo for independently deployable brand sites. Core Initiative connects si
 - **Cookie:** a multilingual design studio concept with its own typography, tactile brand study and two scroll-driven transitions.
 - **Tool:** a local software and systems studio prototype with a phase instrument, an assembling workflow and layered architecture motion.
 - **Agent:** a local AI studio prototype with an opening aperture, selectable workflow study and human-handoff motion.
+- **Reflection:** a local visibility studio prototype with a panoramic reflected-light field, layered product parallax and three discovery perspectives.
 - **Other brands:** registered in shared configuration; their applications have not been created.
-- **Contact:** Construct, Cookie, Tool and Agent open an email draft when an address is configured. Without it, the forms offer a local message preview and copy action. They do not send or store submissions.
+- **Contact:** Construct, Cookie, Tool, Agent and Reflection open an email draft when an address is configured. Without it, the forms offer a local message preview and copy action. They do not send or store submissions.
 - **Backend:** a shared ASP.NET Core contact service is the next integration. It is not implemented. No database or dashboard is required for the current frontend.
 - **Deployment:** local development and production builds work. Production hosting and DNS connections are not configured in this repository.
 
@@ -36,6 +37,7 @@ Skip the global installation if pnpm is already installed. You can use Node.js 2
 | Cookie | http://localhost:3002/nl | `cookie-site/` |
 | Tool | http://localhost:3003/nl | `tool-site/` |
 | Agent | http://localhost:3004/nl | `agent-site/` |
+| Reflection | http://localhost:3005/nl | `reflection-site/` |
 
 All applications support `/nl`, `/en` and `/tr`; `/` redirects to Dutch. No external accounts or environment variables are required to start. For optional configuration, copy the relevant application's `.env.example` to `.env.local`. Local environment files are ignored by Git.
 
@@ -48,6 +50,7 @@ pnpm dev:construct  # Run Construct only
 pnpm dev:cookie     # Run Cookie only
 pnpm dev:tool       # Run Tool only
 pnpm dev:agent      # Run Agent only
+pnpm dev:reflection # Run Reflection only
 pnpm typecheck      # Type-check shared config and all sites
 pnpm build          # Build all sites for production
 pnpm check          # Type checks and production builds
@@ -62,6 +65,7 @@ core-initiative/
 ├── cookie-site/          # Design studio concept and independent motion language
 ├── tool-site/            # Software studio prototype and phase/depth motion studies
 ├── agent-site/           # AI studio prototype and aperture/workflow motion
+├── reflection-site/      # Visibility studio and panoramic reflected-light motion
 ├── common/
 │   ├── config/           # Brand registry and locale definitions
 │   └── component/        # Reserved for future unstyled shared components
@@ -92,6 +96,7 @@ Changes go through task branches and reviewed pull requests. Read the [contribut
 - [Cookie concept, motion behavior and asset provenance](cookie-site/README.md)
 - [Tool prototype, motion direction and local setup](tool-site/README.md)
 - [Agent prototype, workflow illustration and local setup](agent-site/README.md)
+- [Reflection prototype, broad parallax fields and local setup](reflection-site/README.md)
 
 Current collaboration briefs are shared separately. Historical generated snapshots under `output/` are not the current setup reference.
 

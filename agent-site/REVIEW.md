@@ -55,3 +55,11 @@ This review is not a WCAG conformance certification. A native screen-reader sess
 Real contact delivery, production DNS/hosting, live domain verification and Search Console setup remain outside this frontend review. Linked family domains may not yet be published; the website states this. No ranking or business-outcome guarantee is made.
 
 References: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [localized page alternates](https://developers.google.com/search/docs/specialty/international/localized-versions), [noindex behavior](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
+
+## Circuit-footer follow-up — 8 December 2026
+
+A decorative canvas circuit chamber now opens beneath the Agent wordmark on the first arrival at the native page bottom, shows layered data blocks, travelling signals and abstract paired-state orbits, then closes. The artwork does not represent live activity or a quantum-computing capability.
+
+The sequence was inspected at 1280 × 720 and 390 × 844. Native-bottom activation, keyboard End, closure, rearming, upward-scroll release and return-to-bottom closure were exercised. An upward scroll pauses the chamber's height so the document does not shrink under the visitor; leaving the footer resets it. A 900 × 550 viewport verified the disabled/static branch. Reduced-motion, enlarged-text and expanded-spacing conditions are also checked in the source. Footer links remain outside the decorative canvas and no focus is moved by the animation.
+
+The pixel ratio is capped, motion is bounded, hidden/offscreen loops pause and all frames/listeners/observers have cleanup. During an uninterrupted reveal only, the bottom edge is followed programmatically; upward input releases it. This is separate from the page's ordinary scroll interpolation. The root `pnpm check` covers the new component.
