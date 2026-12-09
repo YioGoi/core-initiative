@@ -66,3 +66,7 @@ See [architecture](architecture.md) for the boundaries. Shared unstyled form ele
 Run `pnpm check` from the repository root after application or shared-config changes. Use each application's directory as the deployment project root while retaining the workspace lockfile and shared dependency. Source collaboration is ready; production hosting, email delivery and DNS still need configuration.
 
 Keep repository documentation, comments and development guidance in English. Keep translated website content in its locale dictionary.
+
+## Spoon prototype
+
+Run `pnpm dev:spoon` and open http://localhost:3006/nl. Its creative direction, local SVG playground, motion and asset provenance are documented in [the Spoon guide](../spoon-site/README.md).
