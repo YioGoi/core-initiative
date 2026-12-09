@@ -5,6 +5,7 @@ packages:
   - tool-site
   - agent-site
   - reflection-site
+  - spoon-site
   - common
 
 onlyBuiltDependencies:
