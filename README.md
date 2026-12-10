@@ -5,13 +5,13 @@ A monorepo for independently deployable brand sites. Core Initiative connects si
 ## Current state
 
 - **Construct:** a working, multilingual web studio frontend with a layered ceramics scroll scene, an immersive instrument e-commerce concept, a Core family directory and an elastic particle reveal beneath the footer.
-- **Core Initiative:** an unstyled Next.js starter.
+- **Core Initiative:** a local umbrella-site prototype with a native 3D kernel, six-studio explorer and convergence/iris motion.
 - **Cookie:** a multilingual design studio concept with its own typography, tactile brand study and two scroll-driven transitions.
 - **Tool:** a local software and systems studio prototype with a phase instrument, an assembling workflow and layered architecture motion.
 - **Agent:** a local AI studio prototype with an opening aperture, selectable workflow study and human-handoff motion.
 - **Reflection:** a local visibility studio prototype with a panoramic reflected-light field, layered product parallax and three discovery perspectives.
 - **Spoon:** a local creative workshop prototype with sunrise/glass depth scenes, material studies and an interactive SVG playground.
-- **Contact:** Construct, Cookie, Tool, Agent, Reflection and Spoon open an email draft when an address is configured. Without it, the forms offer a local message preview and copy action. They do not send or store submissions.
+- **Contact:** Core, Construct, Cookie, Tool, Agent, Reflection and Spoon open an email draft when an address is configured. Without it, the forms offer a local message preview and copy action. They do not send or store submissions.
 - **Backend:** a shared ASP.NET Core contact service is the next integration. It is not implemented. No database or dashboard is required for the current frontend.
 - **Deployment:** local development and production builds work. Production hosting and DNS connections are not configured in this repository.
 
@@ -62,7 +62,7 @@ pnpm check          # Type checks and production builds
 
 ```text
 core-initiative/
-├── core-initiative-site/  # Umbrella site starter
+├── core-initiative-site/  # Umbrella site and six-direction collective explorer
 ├── construct-site/       # Web studio implementation and brand-specific components
 ├── cookie-site/          # Design studio concept and independent motion language
 ├── tool-site/            # Software studio prototype and phase/depth motion studies
@@ -95,6 +95,7 @@ Changes go through task branches and reviewed pull requests. Read the [contribut
 
 - [Quick onboarding](docs/onboarding.md)
 - [Architecture and integration boundaries](docs/architecture.md)
+- [Core umbrella prototype, motion and local setup](core-initiative-site/README.md)
 - [Construct implementation, contact setup and image provenance](construct-site/README.md)
 - [Cookie concept, motion behavior and asset provenance](cookie-site/README.md)
 - [Tool prototype, motion direction and local setup](tool-site/README.md)
