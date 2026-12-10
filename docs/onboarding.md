@@ -43,7 +43,7 @@ Before starting a task, read the [contribution workflow](../CONTRIBUTING.md). Wo
 | `construct-site/src/app/sitemap.ts` | Localized discovery URLs |
 | `construct-site/src/app/robots.ts` | Crawler rules and sitemap location |
 | `construct-site/.env.example` | Optional public origin and recipient configuration |
-| `core-initiative-site/src/app/[locale]/page.tsx` | Umbrella site's starter page |
+| `core-initiative-site/src/app/[locale]/page.tsx` | Umbrella narrative, six-studio explorer and project references |
 
 ## Local contact configuration
 
@@ -70,3 +70,7 @@ Keep repository documentation, comments and development guidance in English. Kee
 ## Spoon prototype
 
 Run `pnpm dev:spoon` and open http://localhost:3006/nl. Its creative direction, local SVG playground, motion and asset provenance are documented in [the Spoon guide](../spoon-site/README.md).
+
+## Core umbrella prototype
+
+Run `pnpm dev:core` and open http://localhost:3000/nl. The six-studio explorer, native sculpture, motion boundaries and new local mark are documented in [the Core guide](../core-initiative-site/README.md). The specialist sites keep their current Core signatures until the identity is reviewed.
