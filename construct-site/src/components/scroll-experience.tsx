@@ -95,7 +95,7 @@ export function ScrollExperience({ children }: { children: ReactNode }) {
       });
       const ratio = metrics.seedWidth / 600;
       mark.style.opacity = String(segment(p, .69, .77));
-      mark.style.transform = `translate(${97 * ratio * connect}px,${-56 * ratio * connect}px) scale(${lerp(1, 40 * ratio / metrics.assemblySize, connect)})`;
+      mark.style.transform = `translate(${116.91 * ratio * connect}px,${-67.5 * ratio * connect}px) scale(${lerp(1, 40 * ratio / metrics.assemblySize, connect)})`;
       seed.style.opacity = String(segment(p, .78, .86));
       circles.forEach((circle, i) => { const reveal = segment(p, .79 + i * .012, .9 + i * .012); circle.style.strokeDasharray = reveal >= .999 ? "none" : "1"; circle.style.strokeDashoffset = String(1 - reveal); });
       stage2.style.background = color(dark, paper, daylight);

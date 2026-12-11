@@ -73,4 +73,4 @@ Run `pnpm dev:spoon` and open http://localhost:3006/nl. Its creative direction, 
 
 ## Core umbrella prototype
 
-Run `pnpm dev:core` and open http://localhost:3000/nl. The six-studio explorer, native sculpture, motion boundaries and new local mark are documented in [the Core guide](../core-initiative-site/README.md). The specialist sites keep their current Core signatures until the identity is reviewed.
+Run `pnpm dev:core` and open http://localhost:3000/nl. The six-studio explorer, native sculpture, motion boundaries and new local mark are documented in [the Core guide](../core-initiative-site/README.md). All seven applications use the shared Core signature; each specialist keeps its independent brand mark and visual direction.

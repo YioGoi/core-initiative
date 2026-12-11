@@ -46,3 +46,7 @@ Contact still previews/copies locally or opens an email-app draft when configure
 Native screen-reader testing, physical touch devices, wider browser/GPU coverage and real-user Core Web Vitals remain unverified. Local results do not guarantee indexing or rankings. Repeat production metadata/accessibility checks against the actual deployment.
 
 References: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Focus not obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum), [Google localized pages guidance](https://developers.google.com/search/docs/specialty/international/localized-versions).
+
+## Family identity follow-up
+
+The shared Core signature has since been rolled out to all seven applications. See the [family review](../docs/family-review.md) for cross-site checks and the remaining physical-device/native-reader validation. The specialist marks and visual directions remain independent.

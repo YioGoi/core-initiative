@@ -1,5 +1,13 @@
 # Shared components
 
+`CoreMark` is the unstyled Core Initiative signature used by all seven applications:
+
+```tsx
+import { CoreMark } from "@core-initiative/common/component/core-mark";
+```
+
+The component provides the approved six-surface kernel geometry, its Seed of Life scaffold and decorative accessibility defaults. It inherits `currentColor` and accepts ordinary SVG props. Host applications own its dimensions, placement and motion. The geometry is identified with `data-core-mark="kernel-v1"` for integration checks.
+
 `useFooterReveal` provides the unstyled native-bottom lifecycle used by the Agent and Tool footer scenes:
 
 ```tsx

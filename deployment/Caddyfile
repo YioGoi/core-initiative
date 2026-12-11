@@ -1,0 +1,128 @@
+{
+    admin localhost:2019
+    servers {
+        timeouts {
+            read_header 10s
+            read_body 30s
+        }
+    }
+}
+(shared) {
+    encode zstd gzip
+    header {
+        -Server
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        X-Frame-Options SAMEORIGIN
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Strict-Transport-Security "max-age=31536000"
+    }
+}
+# Keep www out of the index; the root domain is the canonical Core host.
+www.coreinitiative.nl {
+    redir https://coreinitiative.nl{uri} permanent
+}
+coreinitiative.nl {
+    import shared
+    handle /api/contact {
+        request_body {
+            max_size 24KB
+        }
+        reverse_proxy contact-gateway:8080 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy core:3000
+    }
+}
+
+construct.coreinitiative.nl {
+    import shared
+    handle /api/contact {
+        request_body {
+            max_size 24KB
+        }
+        reverse_proxy contact-gateway:8080 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy construct:3000
+    }
+}
+
+cookie.coreinitiative.nl {
+    import shared
+    handle /api/contact {
+        request_body {
+            max_size 24KB
+        }
+        reverse_proxy contact-gateway:8080 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy cookie:3000
+    }
+}
+
+tool.coreinitiative.nl {
+    import shared
+    handle /api/contact {
+        request_body {
+            max_size 24KB
+        }
+        reverse_proxy contact-gateway:8080 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy tool:3000
+    }
+}
+
+agent.coreinitiative.nl {
+    import shared
+    handle /api/contact {
+        request_body {
+            max_size 24KB
+        }
+        reverse_proxy contact-gateway:8080 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy agent:3000
+    }
+}
+
+reflection.coreinitiative.nl {
+    import shared
+    handle /api/contact {
+        request_body {
+            max_size 24KB
+        }
+        reverse_proxy contact-gateway:8080 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy reflection:3000
+    }
+}
+
+spoon.coreinitiative.nl {
+    import shared
+    handle /api/contact {
+        request_body {
+            max_size 24KB
+        }
+        reverse_proxy contact-gateway:8080 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        reverse_proxy spoon:3000
+    }
+}

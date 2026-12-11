@@ -1,0 +1,489 @@
+{
+  "name": "core-initiative",
+  "services": {
+    "caddy": {
+      "image": "caddy:2-alpine",
+      "restart": "unless-stopped",
+      "ports": [
+        "80:80",
+        "443:443"
+      ],
+      "volumes": [
+        "./Caddyfile:/etc/caddy/Caddyfile:ro",
+        "caddy_data:/data",
+        "caddy_config:/config"
+      ],
+      "networks": [
+        "edge",
+        "web_core",
+        "web_construct",
+        "web_cookie",
+        "web_tool",
+        "web_agent",
+        "web_reflection",
+        "web_spoon"
+      ],
+      "mem_limit": "128m",
+      "cpus": 0.5,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    },
+    "contact-gateway": {
+      "image": "nginx:stable-alpine",
+      "restart": "unless-stopped",
+      "volumes": [
+        "./nginx-contact.conf:/etc/nginx/nginx.conf:ro"
+      ],
+      "networks": [
+        "edge",
+        "web_core",
+        "web_construct",
+        "web_cookie",
+        "web_tool",
+        "web_agent",
+        "web_reflection",
+        "web_spoon"
+      ],
+      "mem_limit": "48m",
+      "cpus": 0.25,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    },
+    "core": {
+      "image": "core-core:${RELEASE:?Set RELEASE to a verified commit}",
+      "restart": "unless-stopped",
+      "init": true,
+      "user": "1000:1000",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m,uid=1000,gid=1000"
+      ],
+      "volumes": [
+        "core_cache:/app/core-initiative-site/.next/cache"
+      ],
+      "env_file": [
+        "./env/core.env"
+      ],
+      "environment": {
+        "NODE_ENV": "production",
+        "PORT": "3000",
+        "HOSTNAME": "0.0.0.0",
+        "NODE_OPTIONS": "--max-old-space-size=256",
+        "MALLOC_ARENA_MAX": "2"
+      },
+      "ports": [
+        "127.0.0.1:3100:3000"
+      ],
+      "networks": [
+        "web_core"
+      ],
+      "mem_limit": "384m",
+      "cpus": 0.75,
+      "pids_limit": 128,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/nl').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "start_period": "25s",
+        "retries": 3
+      }
+    },
+    "construct": {
+      "image": "core-construct:${RELEASE:?Set RELEASE to a verified commit}",
+      "restart": "unless-stopped",
+      "init": true,
+      "user": "1000:1000",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m,uid=1000,gid=1000"
+      ],
+      "volumes": [
+        "construct_cache:/app/construct-site/.next/cache"
+      ],
+      "env_file": [
+        "./env/construct.env"
+      ],
+      "environment": {
+        "NODE_ENV": "production",
+        "PORT": "3000",
+        "HOSTNAME": "0.0.0.0",
+        "NODE_OPTIONS": "--max-old-space-size=256",
+        "MALLOC_ARENA_MAX": "2"
+      },
+      "ports": [
+        "127.0.0.1:3101:3000"
+      ],
+      "networks": [
+        "web_construct"
+      ],
+      "mem_limit": "384m",
+      "cpus": 0.75,
+      "pids_limit": 128,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/nl').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "start_period": "25s",
+        "retries": 3
+      }
+    },
+    "cookie": {
+      "image": "core-cookie:${RELEASE:?Set RELEASE to a verified commit}",
+      "restart": "unless-stopped",
+      "init": true,
+      "user": "1000:1000",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m,uid=1000,gid=1000"
+      ],
+      "volumes": [
+        "cookie_cache:/app/cookie-site/.next/cache"
+      ],
+      "env_file": [
+        "./env/cookie.env"
+      ],
+      "environment": {
+        "NODE_ENV": "production",
+        "PORT": "3000",
+        "HOSTNAME": "0.0.0.0",
+        "NODE_OPTIONS": "--max-old-space-size=256",
+        "MALLOC_ARENA_MAX": "2"
+      },
+      "ports": [
+        "127.0.0.1:3102:3000"
+      ],
+      "networks": [
+        "web_cookie"
+      ],
+      "mem_limit": "384m",
+      "cpus": 0.75,
+      "pids_limit": 128,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/nl').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "start_period": "25s",
+        "retries": 3
+      }
+    },
+    "tool": {
+      "image": "core-tool:${RELEASE:?Set RELEASE to a verified commit}",
+      "restart": "unless-stopped",
+      "init": true,
+      "user": "1000:1000",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m,uid=1000,gid=1000"
+      ],
+      "volumes": [
+        "tool_cache:/app/tool-site/.next/cache"
+      ],
+      "env_file": [
+        "./env/tool.env"
+      ],
+      "environment": {
+        "NODE_ENV": "production",
+        "PORT": "3000",
+        "HOSTNAME": "0.0.0.0",
+        "NODE_OPTIONS": "--max-old-space-size=256",
+        "MALLOC_ARENA_MAX": "2"
+      },
+      "ports": [
+        "127.0.0.1:3103:3000"
+      ],
+      "networks": [
+        "web_tool"
+      ],
+      "mem_limit": "384m",
+      "cpus": 0.75,
+      "pids_limit": 128,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/nl').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "start_period": "25s",
+        "retries": 3
+      }
+    },
+    "agent": {
+      "image": "core-agent:${RELEASE:?Set RELEASE to a verified commit}",
+      "restart": "unless-stopped",
+      "init": true,
+      "user": "1000:1000",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m,uid=1000,gid=1000"
+      ],
+      "volumes": [
+        "agent_cache:/app/agent-site/.next/cache"
+      ],
+      "env_file": [
+        "./env/agent.env"
+      ],
+      "environment": {
+        "NODE_ENV": "production",
+        "PORT": "3000",
+        "HOSTNAME": "0.0.0.0",
+        "NODE_OPTIONS": "--max-old-space-size=256",
+        "MALLOC_ARENA_MAX": "2"
+      },
+      "ports": [
+        "127.0.0.1:3104:3000"
+      ],
+      "networks": [
+        "web_agent"
+      ],
+      "mem_limit": "384m",
+      "cpus": 0.75,
+      "pids_limit": 128,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/nl').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "start_period": "25s",
+        "retries": 3
+      }
+    },
+    "reflection": {
+      "image": "core-reflection:${RELEASE:?Set RELEASE to a verified commit}",
+      "restart": "unless-stopped",
+      "init": true,
+      "user": "1000:1000",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m,uid=1000,gid=1000"
+      ],
+      "volumes": [
+        "reflection_cache:/app/reflection-site/.next/cache"
+      ],
+      "env_file": [
+        "./env/reflection.env"
+      ],
+      "environment": {
+        "NODE_ENV": "production",
+        "PORT": "3000",
+        "HOSTNAME": "0.0.0.0",
+        "NODE_OPTIONS": "--max-old-space-size=256",
+        "MALLOC_ARENA_MAX": "2"
+      },
+      "ports": [
+        "127.0.0.1:3105:3000"
+      ],
+      "networks": [
+        "web_reflection"
+      ],
+      "mem_limit": "384m",
+      "cpus": 0.75,
+      "pids_limit": 128,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/nl').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "start_period": "25s",
+        "retries": 3
+      }
+    },
+    "spoon": {
+      "image": "core-spoon:${RELEASE:?Set RELEASE to a verified commit}",
+      "restart": "unless-stopped",
+      "init": true,
+      "user": "1000:1000",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m,uid=1000,gid=1000"
+      ],
+      "volumes": [
+        "spoon_cache:/app/spoon-site/.next/cache"
+      ],
+      "env_file": [
+        "./env/spoon.env"
+      ],
+      "environment": {
+        "NODE_ENV": "production",
+        "PORT": "3000",
+        "HOSTNAME": "0.0.0.0",
+        "NODE_OPTIONS": "--max-old-space-size=256",
+        "MALLOC_ARENA_MAX": "2"
+      },
+      "ports": [
+        "127.0.0.1:3106:3000"
+      ],
+      "networks": [
+        "web_spoon"
+      ],
+      "mem_limit": "384m",
+      "cpus": 0.75,
+      "pids_limit": 128,
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/nl').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "start_period": "25s",
+        "retries": 3
+      }
+    }
+  },
+  "networks": {
+    "edge": {},
+    "web_core": {},
+    "web_construct": {},
+    "web_cookie": {},
+    "web_tool": {},
+    "web_agent": {},
+    "web_reflection": {},
+    "web_spoon": {}
+  },
+  "volumes": {
+    "caddy_data": {},
+    "caddy_config": {},
+    "core_cache": {},
+    "construct_cache": {},
+    "cookie_cache": {},
+    "tool_cache": {},
+    "agent_cache": {},
+    "reflection_cache": {},
+    "spoon_cache": {}
+  }
+}

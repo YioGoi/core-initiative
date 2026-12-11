@@ -4,9 +4,7 @@ export function AgentMark(props: SVGProps<SVGSVGElement>) {
   return <svg viewBox="0 0 40 44" fill="none" aria-hidden="true" focusable="false" {...props}><path d="M4 10 18 2v32L4 42V10Z" fill="currentColor" /><path d="m22 10 14-8v32l-14 8V10Z" fill="currentColor" /></svg>;
 }
 
-export function CoreMark(props: SVGProps<SVGSVGElement>) {
-  return <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true" focusable="false" {...props}>{[[40,40],[40,24],[53.86,32],[53.86,48],[40,56],[26.14,48],[26.14,32]].map(([x,y],i) => <circle key={i} cx={x} cy={y} r="16" />)}</svg>;
-}
+export { CoreMark as CoreMark } from "@core-initiative/common/component/core-mark";
 
 export function Portal({ compact = false }: { compact?: boolean }) {
   return <div className={`portal${compact ? " portal-compact" : ""}`} aria-hidden="true">

@@ -22,7 +22,7 @@ Open http://localhost:3000/nl. English and Turkish are available at `/en` and `/
 - AI Team and Mind Palace link to their actual portfolio entries with creator attribution. Decorative project studies are original CSS/SVG illustrations, explicitly distinguished from product screenshots. Their descriptions reflect the portfolio's published scope: AI Team is a controlled CLI workflow with human review; Mind Palace is in development.
 - The footer iris closes once at the native bottom and rearms after leaving the footer. Meaningful navigation stays outside the collapsing decoration.
 
-This is a local visual prototype for discussion. The mark is deliberately limited to Core until the identity has been reviewed; the six specialist sites have not been rebranded. Publication is handled separately through the repository contribution workflow.
+This is a local visual prototype for discussion. The unstyled Core signature is shared with the six specialist sites through `@core-initiative/common/component/core-mark`; each studio retains its own brand mark, colours and layout. Publication is handled separately through the repository contribution workflow.
 
 ## Motion and accessibility
 
