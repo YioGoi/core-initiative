@@ -29,7 +29,8 @@ def main():
         subprocess.run(["docker", "build", "--platform", "linux/amd64", "--progress", "plain",
             "--file", str(root / "deployment/Dockerfile"), "--tag", f"core-{brand}:{args.release}",
             "--build-arg", f"APP={app}", "--build-arg", f"SITE_ORIGIN={expected}",
-            "--build-arg", f"TURNSTILE_SITE_KEY={env['NEXT_PUBLIC_TURNSTILE_SITE_KEY']}",
+            "--build-arg", f"CHALLENGE_ID={env['NEXT_PUBLIC_TURNSTILE_SITE_KEY']}",
+            "--build-arg", f"CONTACT_EMAIL={env.get('NEXT_PUBLIC_CONTACT_EMAIL', brand + '@coreinitiative.nl')}",
             "--build-arg", "SITE_INDEXING=enabled", "--build-arg", f"DEPLOYMENT_VERSION={args.release}", str(root)], check=True)
 
 if __name__ == "__main__":

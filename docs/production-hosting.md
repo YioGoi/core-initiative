@@ -21,7 +21,7 @@ python3 deployment/build.py --release RELEASE --env-dir /absolute/private/env
 python3 deployment/build.py --release RELEASE --env-dir /absolute/private/env --brand construct
 ```
 
-Only the public Turnstile site key, delivery mode, canonical origin, indexing flag and release identifier are embedded during builds. A change to a public value needs a new build. Server secrets are supplied at runtime using Compose environment files. Do not copy `.env.local` unchanged: its localhost origin would break form verification and public metadata.
+Only the public Turnstile site key, contact email alias, delivery mode, canonical origin, indexing flag and release identifier are embedded during builds. A change to a public value needs a new build. Server secrets are supplied at runtime using Compose environment files. Do not copy `.env.local` unchanged: its localhost origin would break form verification and public metadata.
 
 The builder uses a frozen pnpm lockfile and Node.js 24. Record Docker image IDs and the exact Git commit in a release manifest. Base-image tags resolve to image digests during the build; retained release images are the rollback source. Rebuild intentionally to receive base-image security updates.
 
