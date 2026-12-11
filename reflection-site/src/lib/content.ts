@@ -143,13 +143,13 @@ const nl = {
       }
     ],
     "core": "Ons gedeelde vertrekpunt",
-    "note": "Het collectief groeit. Niet alle gekoppelde sites zijn al gepubliceerd."
+    "note": "Ontdek de zes verbonden studio’s."
   },
   "footer": {
     "line": "Er is ruimte voor jouw verhaal.",
     "back": "Terug naar boven",
     "rights": "Zoekstrategie, content & AI-zichtbaarheid",
-    "prototype": "Lokaal prototype"
+    "prototype": "Onafhankelijk & verbonden"
   },
   "contact": {
     "label": "Begin met jouw verhaal",
@@ -318,13 +318,13 @@ const en: ReflectionCopy = {
       }
     ],
     "core": "Our shared starting point",
-    "note": "The collective is growing. Not all linked sites are published yet."
+    "note": "Explore the six connected studios."
   },
   "footer": {
     "line": "There is room for your story.",
     "back": "Back to top",
     "rights": "Search strategy, content & AI visibility",
-    "prototype": "Local prototype"
+    "prototype": "Independent & connected"
   },
   "contact": {
     "label": "Start with your story",
@@ -491,13 +491,13 @@ const tr: ReflectionCopy = {
       }
     ],
     "core": "Ortak başlangıç noktamız",
-    "note": "Topluluğumuz büyüyor. Bağlantılı sitelerin tamamı henüz yayında değil."
+    "note": "Birbirine bağlı altı stüdyoyu keşfet."
   },
   "footer": {
     "line": "Hikâyen için bir alan var.",
     "back": "Başa dön",
     "rights": "Arama stratejisi, içerik & AI görünürlüğü",
-    "prototype": "Yerel prototip"
+    "prototype": "Bağımsız & bağlantılı"
   },
   "contact": {
     "label": "Hikâyenle başla",
