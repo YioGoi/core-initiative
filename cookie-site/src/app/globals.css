@@ -175,7 +175,7 @@
   .tools-note p { font-size: 0.75rem; max-width: 570px; color: var(--muted); }.tools-mark { font-size: 1.625rem; line-height: 1; }.tools-tag { margin-left: auto; font-size: 0.6875rem; white-space: nowrap; border: 1px solid var(--line); border-radius: 4px; padding: 10px 15px; }
 
   .family { background: #ead8d1; display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; padding-block: 85px; align-items: center; }
-  .family-mark { position: relative; max-width: 340px; width: 85%; margin: auto; }.family-mark > svg:first-child { width: 100%; height: auto; opacity: .4; }.family-mark > svg:last-child { position: absolute; width: 25%; left: 37.5%; top: 37.5%; color: var(--red); --flower-center: #ead8d1; }
+  .family-mark { position: relative; max-width: 340px; width: 85%; margin: auto; }.family-mark > svg:first-child { width: 100%; height: auto; opacity: .4; }.family-mark > svg:last-child { position: absolute; width: 20%; left: 77%; top: 72%; color: var(--red); --flower-center: #ead8d1; }
   .family h2 { font-size: clamp(1.75rem, 3.1vw, 3rem); line-height: 1.1; margin-block: 22px; }.family-copy > p:not(.eyebrow) { font-size: 0.8125rem; color: var(--muted); max-width: 500px; }
   .family-links { margin-top: 30px; }.family-links a { display: grid; grid-template-columns: 115px 1fr 18px; gap: 12px; border-top: 1px solid var(--line); font-size: 0.625rem; align-items: center; min-height: 52px; transition: padding .2s; }.family-links a:hover { padding-left: 8px; }.family-links a > span { font-size: 0.9375rem; letter-spacing: -.03em; }.family-links svg { width: 17px; height: 17px; }
 

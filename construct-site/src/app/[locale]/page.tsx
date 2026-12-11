@@ -45,7 +45,7 @@ export default async function Page({ params }: Props) {
     <a className="skip-link" href="#main">{c.nav.skip}</a>
     <header className="site-head">
       <div className="head-inner wrap">
-        <a className="brand" href="#top" aria-label="Construct"><SquareMark /><span><strong>Construct</strong><small>by Core Initiative</small></span></a>
+        <a className="brand" href="#top"><SquareMark /><span><strong>Construct</strong>{" "}<small lang="en">by Core Initiative</small></span></a>
         <nav className="main-nav" aria-label="Construct">
           <a href="#approach">{c.nav.approach}</a><a href="#services">{c.nav.services}</a><a href="#family">{c.nav.family}</a>
         </nav>
@@ -75,12 +75,12 @@ export default async function Page({ params }: Props) {
       <FamilyScene copy={c.family} instrument={c.instrument} />
       <section className="family section-space wrap" id="family" aria-labelledby="family-title">
         <div className="family-intro"><div><p className="eyebrow">{c.family.eyebrow}</p><h2 id="family-title">{lines(c.family.heading)}</h2></div><p>{c.family.introduction}</p></div>
-        <div className="family-directory">{c.family.brands.map((brand) => <details key={brand.id} open={brand.id === "tool"} className={`family-member member-${brand.id}`}><summary><span className="member-name">{brands[brand.id].name}</span><span className="member-area">{brand.area}</span><span className="expand-mark" aria-hidden="true" /></summary><p>{brand.text}</p></details>)}</div>
+        <div className="family-directory">{c.family.brands.map((brand) => <details key={brand.id} open={brand.id === "tool"} className={`family-member member-${brand.id}`}><summary><span className="member-name">{brands[brand.id].name}</span><span className="member-area">{brand.area}</span><span className="expand-mark" aria-hidden="true" /></summary><p>{brand.text}</p>{brand.id !== "construct" && <a href={`${brands[brand.id].origin}/${locale}`}>{c.family.openStudio}<span className="sr-only"> — {brands[brand.id].name}</span></a>}</details>)}</div>
         <div className="maker-work"><div><p className="eyebrow">{c.family.workLabel}</p><p>{c.family.workNote}</p></div><div className="product-links"><a href="https://www.yigit-dogan.dev/projects#mind-palace" target="_blank" rel="noopener noreferrer"><span>Mind Palace</span><small>{c.family.portfolioLink}</small><span className="sr-only">{c.nav.newTab}</span></a><a href="https://www.yigit-dogan.dev/projects#ai-team" target="_blank" rel="noopener noreferrer"><span>AI Team</span><small>{c.family.portfolioLink}</small><span className="sr-only">{c.nav.newTab}</span></a></div></div>
       </section>
       <section className="contact section-space wrap" id="contact" aria-labelledby="contact-title"><div className="contact-intro"><p className="eyebrow">{c.contact.eyebrow}</p><h2 id="contact-title">{lines(c.contact.title)}</h2><p>{c.contact.text}</p>{email && <a className="contact-address" href={`mailto:${email}`}>{email}</a>}</div><ContactForm copy={c.contact} email={email} locale={locale} /></section>
     </main>
-    <ElasticFooter><footer className="site-footer wrap"><div className="footer-top"><p>{c.footer.line}</p><a href="#top">{c.footer.top}</a></div><div className="footer-wordmark" aria-hidden="true">Construct<span /></div><div className="footer-bottom"><a href={brands.core.origin}>Core Initiative</a><span>Web & e-commerce</span><span>© {new Date().getFullYear()} Construct</span></div></footer></ElasticFooter>
+    <ElasticFooter><footer className="site-footer wrap"><div className="footer-top"><p>{c.footer.line}</p><a href="#top">{c.footer.top}</a></div><div className="footer-wordmark" aria-hidden="true">Construct<span /></div><div className="footer-bottom"><a href={`${brands.core.origin}/${locale}`}>Core Initiative</a><span>Web & e-commerce</span><span>© {new Date().getFullYear()} Construct</span></div></footer></ElasticFooter>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
   </ScrollExperience>;
 }

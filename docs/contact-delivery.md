@@ -9,7 +9,7 @@ Seven brand-owned forms use same-origin Next.js endpoints and one shared server 
 3. Publish a DMARC policy for the actual From domain. The local integration uses TXT `_dmarc.mail.coreinitiative.nl` with `v=DMARC1; p=none;` and TTL 600. This initial non-enforcing policy allows authentication to be evaluated; it does not guarantee inbox placement. Preserve root receiving records and review authentication before enforcing rejection.
 4. Create a sending-scoped Resend API key for that verified domain. Keep open/click tracking off for these enquiry notifications.
 5. Create a Cloudflare Turnstile widget with the seven production hostnames allowed. The domain can keep its existing DNS provider; moving nameservers is not required for Turnstile. Use its public site key and private verification secret.
-6. Choose the production host/plan and configure each site as a project root in this monorepo. The API requires a server runtime, not static-only export. Vercel’s Hobby offering is for personal/non-commercial use; check the current plan terms and costs for the intended studio launch before choosing hosting.
+6. The initial production host is a Linux VPS with independently deployed Node.js containers. Follow [production hosting](production-hosting.md) for private runtime environment files, TLS, rate limits and public validation. The API requires a server runtime, not static-only export.
 
 Sources: [Resend domains](https://resend.com/docs/dashboard/domains/introduction), [sending API](https://resend.com/docs/api-reference/emails/send-email), [DMARC and subdomains](https://resend.com/blog/how-dmarc-applies-to-subdomains), [Turnstile setup](https://developers.cloudflare.com/turnstile/get-started/), [Vercel Hobby scope](https://vercel.com/docs/plans/hobby).
 

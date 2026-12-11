@@ -13,3 +13,8 @@ __pycache__/
 /tmp/
 .codex/
 .agents/
+
+/deployment/env
+/deployment/release.env
+/deployment/*.tar*
+/deployment/release.previous.env

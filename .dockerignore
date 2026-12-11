@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/.env*
+**/*.tsbuildinfo
+.git
+.codex
+.agents
+output
+.env*
+**/*.log
+deployment/env
+deployment/release.env
+deployment/*.tar*
+deployment/release.previous.env

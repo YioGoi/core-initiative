@@ -6,9 +6,7 @@ export function ToolMark({ className = "" }: { className?: string }) {
   return <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M8.4 33A18 18 0 1 1 39.6 33" /><path d="M35.3 17.5a13 13 0 1 1-22.6 0" /><path d="M17.1 28a8 8 0 1 1 13.8 0" /></g><circle cx="24" cy="24" r="2" fill="currentColor" /></svg>;
 }
 
-export function SeedMark() {
-  return <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth=".8" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="23" />{Array.from({ length: 6 }, (_, i) => { const a = i * Math.PI / 3; return <circle key={i} cx={50 + 23 * Math.cos(a)} cy={50 + 23 * Math.sin(a)} r="23" />; })}</svg>;
-}
+export { CoreMark as SeedMark } from "@core-initiative/common/component/core-mark";
 
 export function PhaseInstrument({ id }: { id: string }) {
   return <svg className="phase-instrument" viewBox="0 0 600 600" fill="none" aria-hidden="true" focusable="false">

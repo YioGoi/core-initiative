@@ -39,7 +39,7 @@ These can be introduced as requirements emerge. Supabase is not part of the curr
 
 ## Brand and product boundaries
 
-Each brand controls its fonts, palette, spacing, composition and motion. A shared origin and specialist relationships connect the sites. The seven brand definitions are navigation/configuration data, not seven deployed applications.
+The unstyled Core signature is implemented once in `common/component/core-mark.tsx` and consumed by all seven applications. Each brand controls its fonts, palette, spacing, composition and motion. A shared origin and specialist relationships connect the sites. The seven brand definitions are navigation/configuration data, not seven deployed applications.
 
 Mind Palace and AI Team link to their actual portfolio entries with attribution to their maker. The fictional ceramics and instrument concepts are labelled separately from real products.
 

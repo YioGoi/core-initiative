@@ -8,5 +8,5 @@ const preview = process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !
 export const site = {
   ...brands.tool,
   origin: origin.origin,
-  indexable: process.env.NODE_ENV === "production" && !local && !preview,
+  indexable: process.env.NODE_ENV === "production" && !local && !preview && process.env.NEXT_PUBLIC_SITE_INDEXING !== "disabled",
 };

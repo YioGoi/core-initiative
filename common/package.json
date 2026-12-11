@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./config": "./config/index.ts",
+    "./component/core-mark": "./component/core-mark.tsx",
     "./component/footer-reveal": "./component/footer-reveal.tsx",
     "./contact/server": "./contact/server.ts",
     "./contact/client": "./contact/client.tsx"

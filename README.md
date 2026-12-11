@@ -13,7 +13,7 @@ A monorepo for independently deployable brand sites. Core Initiative connects si
 - **Spoon:** a local creative workshop prototype with sunrise/glass depth scenes, material studies and an interactive SVG playground.
 - **Contact:** All seven forms support a shared server-side delivery path using Resend and server-validated Turnstile. It stays disabled until credentials, sender DNS and the destination inbox are configured. Disabled mode preserves the email-draft/local-preview behavior.
 - **Backend:** same-origin Next.js contact endpoints reuse one validation and email-delivery module. No database or dashboard is required. A separate .NET service remains an option if the workflow later needs it.
-- **Deployment:** local development and production builds work. Production hosting and DNS connections are not configured in this repository.
+- **Deployment:** local development and production builds work. A Docker/Caddy production deployment supports independent brand releases on a Linux VPS. See the production hosting guide for environment, DNS, validation and rollback.
 
 ## Run locally
 
@@ -72,14 +72,14 @@ core-initiative/
 ├── spoon-site/           # Creative workshop and interactive light playground
 ├── common/
 │   ├── config/           # Brand registry and locale definitions
-│   ├── component/        # Shared footer behavior; future unstyled form elements
+│   ├── component/        # Shared Core signature; future unstyled form elements
 │   └── contact/          # Shared form delivery, verification and locale feedback
 └── docs/
     ├── onboarding.md     # File-level orientation and first integration
     └── architecture.md   # Current behavior and planned boundaries
 ```
 
-Each site consumes `@core-initiative/common/config`. Brand-specific styles stay inside the relevant application. Shared form components have not been extracted yet.
+Each site consumes `@core-initiative/common/config`. Brand-specific styles stay inside the relevant application. The unstyled Core signature is shared through `@core-initiative/common/component/core-mark`. Shared form components have not been extracted yet.
 
 | Brand | Focus |
 | --- | --- |
@@ -97,7 +97,9 @@ Changes go through task branches and reviewed pull requests. Read the [contribut
 
 - [Quick onboarding](docs/onboarding.md)
 - [Contact delivery setup and launch verification](docs/contact-delivery.md)
+- [Production hosting, deployment and SEO checks](docs/production-hosting.md)
 - [Architecture and integration boundaries](docs/architecture.md)
+- [Family identity and integration review](docs/family-review.md)
 - [Core umbrella prototype, motion and local setup](core-initiative-site/README.md)
 - [Construct implementation, contact setup and image provenance](construct-site/README.md)
 - [Cookie concept, motion behavior and asset provenance](cookie-site/README.md)
