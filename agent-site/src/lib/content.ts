@@ -182,7 +182,7 @@ const nl = {
       }
     ],
     "core": "Ontdek Core Initiative",
-    "note": "Ons collectief groeit. Niet alle gekoppelde sites zijn al gepubliceerd."
+    "note": "Ontdek de zes verbonden studio’s."
   },
   "contact": {
     "label": "Begin met een vraag",
@@ -208,7 +208,7 @@ const nl = {
     "line": "Een nieuwe richting begint hier.",
     "back": "Terug naar boven",
     "rights": "AI-agents & werkstromen",
-    "prototype": "Lokaal prototype"
+    "prototype": "Onafhankelijk & verbonden"
   }
 };
 
@@ -396,7 +396,7 @@ const en: AgentCopy = {
       }
     ],
     "core": "Explore Core Initiative",
-    "note": "Our collective is growing. Not all linked sites are published yet."
+    "note": "Explore the six connected studios."
   },
   "contact": {
     "label": "Start with a question",
@@ -422,7 +422,7 @@ const en: AgentCopy = {
     "line": "A new direction starts here.",
     "back": "Back to top",
     "rights": "AI agents & workflows",
-    "prototype": "Local prototype"
+    "prototype": "Independent & connected"
   }
 };
 
@@ -608,7 +608,7 @@ const tr: AgentCopy = {
       }
     ],
     "core": "Core Initiative’i keşfet",
-    "note": "Topluluğumuz büyüyor. Bağlantılı sitelerin tamamı henüz yayında değil."
+    "note": "Birbirine bağlı altı stüdyoyu keşfet."
   },
   "contact": {
     "label": "Bir soruyla başla",
@@ -634,7 +634,7 @@ const tr: AgentCopy = {
     "line": "Yeni bir yön, burada başlar.",
     "back": "Başa dön",
     "rights": "AI agent’ları & iş akışları",
-    "prototype": "Yerel prototip"
+    "prototype": "Bağımsız & bağlantılı"
   }
 };
 
