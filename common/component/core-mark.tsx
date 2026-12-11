@@ -8,4 +8,3 @@ export function CoreMark(props:SVGProps<SVGSVGElement>){
     <path d="m0-9 8 4v10l-8 4-8-4V-5Z" fill="currentColor" stroke="none"/><path d="m0-9 0 18M-8-5l16 10M8-5-8 5" stroke="#090c10" strokeWidth=".8"/>
   </svg>;
 }
-
