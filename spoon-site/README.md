@@ -31,7 +31,7 @@ The playground uses ordinary pressed buttons, named fieldsets and a native keybo
 
 ## Contact and metadata
 
-Without `NEXT_PUBLIC_CONTACT_EMAIL`, the form shows and copies a local message preview. An optional configured recipient opens an email-app draft. The site does not send, store or confirm delivery of enquiries. Shared ASP.NET Core integration remains separate work.
+Delivery is disabled by default, preserving the local preview/copy and optional `NEXT_PUBLIC_CONTACT_EMAIL` email draft. Set up the shared same-origin Next.js sender using [the contact-delivery guide](../docs/contact-delivery.md) before enabling real submissions. The integration uses Resend and server-validated Turnstile; deployment-specific credentials, DNS, recipient routing and inbox receipt must be verified before enabling public forms. No separate .NET API or enquiry database is required for this first path.
 
 Localized title/description, canonical and language alternates, sharing cards, WebSite/WebPage structured data, robots and sitemap are included. Development, preview environments and loopback origins are noindex. The public domain is target configuration, not a deployment claim.
 

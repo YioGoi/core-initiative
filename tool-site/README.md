@@ -31,7 +31,7 @@ The footer uses a bounded 2D canvas sequence with a pixel ratio capped at 1.5. I
 
 ## Contact and scope
 
-By default, the form validates and previews a message locally and offers copying. It does not send, persist or log submissions. An optional `NEXT_PUBLIC_CONTACT_EMAIL` opens an email draft in the visitor’s own app; it does not deliver mail. No Tool mailbox is assumed to exist. Actual delivery remains a future shared ASP.NET Core integration.
+Delivery is disabled by default, preserving the local preview/copy and optional `NEXT_PUBLIC_CONTACT_EMAIL` email draft. Set up the shared same-origin Next.js sender using [the contact-delivery guide](../docs/contact-delivery.md) before enabling real submissions. The integration uses Resend and server-validated Turnstile; deployment-specific credentials, DNS, recipient routing and inbox receipt must be verified before enabling public forms. No separate .NET API or enquiry database is required for this first path.
 
 Localized titles and descriptions, reciprocal language alternates, a self-canonical per locale, localized 1200 × 630 social cards, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD, robots and a sitemap are included. The site origin accepts HTTP(S) origins only. No business address, client results or customer ratings are fabricated.
 

@@ -23,9 +23,7 @@ Open http://localhost:3001/nl. The root route redirects to Dutch.
 
 ## Contact
 
-Copy `.env.example` to `.env.local` to configure the optional public address. Without `NEXT_PUBLIC_CONTACT_EMAIL`, the form offers a local preview and copy action. With it, the form opens a prefilled email draft. It never claims delivery, sends mail automatically, or persists personal information.
-
-This is a first frontend version. Direct form-to-inbox delivery through a shared ASP.NET Core API, an email provider and spam protection remain to be connected before a production contact launch. Other brands can use the same inbox when their forms are implemented.
+Delivery is disabled by default, preserving the local preview/copy and optional `NEXT_PUBLIC_CONTACT_EMAIL` email draft. Set up the shared same-origin Next.js sender using [the contact-delivery guide](../docs/contact-delivery.md) before enabling real submissions. The integration uses Resend and server-validated Turnstile; deployment-specific credentials, DNS, recipient routing and inbox receipt must be verified before enabling public forms. No separate .NET API or enquiry database is required for this first path.
 
 ## Images and examples
 

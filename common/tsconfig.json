@@ -10,6 +10,8 @@
   },
   "include": [
     "config/**/*.ts",
-    "component/**/*.tsx"
+    "component/**/*.tsx",
+    "contact/**/*.ts",
+    "contact/**/*.tsx"
   ]
 }

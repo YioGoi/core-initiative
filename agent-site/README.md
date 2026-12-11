@@ -22,7 +22,7 @@ Open http://localhost:3004/nl. English and Turkish are available at `/en` and `/
 - A Core family directory, language disclosure and local contact preview complete the first visitor journey.
 - At the native page bottom, a decorative circuit chamber opens beneath the Agent wordmark. Small peer circuits fill the entire width across three perspective planes. Signals travel between neighbouring circuits and depth layers before the chamber closes. The field is illustrative; it does not display live agent activity.
 
-The form reuses the established draft/preview behavior. With no `NEXT_PUBLIC_CONTACT_EMAIL`, it only previews and copies the visitor’s message. An optional recipient opens an email-app draft. The site does not send, store or confirm delivery of enquiries. The shared ASP.NET Core integration remains future work.
+Delivery is disabled by default, preserving the local preview/copy and optional `NEXT_PUBLIC_CONTACT_EMAIL` email draft. Set up the shared same-origin Next.js sender using [the contact-delivery guide](../docs/contact-delivery.md) before enabling real submissions. The integration uses Resend and server-validated Turnstile; deployment-specific credentials, DNS, recipient routing and inbox receipt must be verified before enabling public forms. No separate .NET API or enquiry database is required for this first path.
 
 ## Motion and accessibility
 

@@ -51,15 +51,15 @@ Copy `construct-site/.env.example` to `construct-site/.env.local` if needed. `NE
 
 Never put email provider credentials into a `NEXT_PUBLIC_` variable. Keep `.env.local` out of commits.
 
-## First backend integration
+## Contact delivery
 
-The next piece is a small shared ASP.NET Core contact API. The backend project and endpoint do not exist yet. Keep the initial scope to receiving validated enquiries and handing their notifications to a selected email provider.
+All seven applications expose a same-origin `POST /api/contact` backed by `common/contact/server.ts`. `common/contact/client.tsx` provides shared pending/success/failure behavior and a lazy Turnstile widget; brand-specific markup and styling remain local.
 
-A candidate contract is `POST /api/contact` with brand, locale, name, email, optional business, message and source path. Final routes, limits, response semantics and hosting should be agreed before wiring the form. The current component is the frontend integration point; its draft/preview action can be replaced with an API request and explicit pending, success and failure states.
+Delivery is disabled by default. Follow [the contact setup guide](contact-delivery.md) to configure the sender, fixed destination inbox and Turnstile keys. Public mode/site-key values are embedded at build time. Provider credentials and the actual destination remain server-side. The existing email-draft/local-preview behavior remains available while delivery is disabled.
 
-All brand forms should eventually route to a configured shared inbox. Persisted enquiries and a dashboard can follow when needed; they are not prerequisites for this first delivery flow.
+Run `pnpm test:contact` for validation, routing, verification, retry and provider-failure checks. Tests mock external services and never send email. A real destination-inbox test remains required before enabling public forms.
 
-See [architecture](architecture.md) for the boundaries. Shared unstyled form elements are planned under `common/component/`, but extraction has been deferred.
+Persistence, a dashboard, retries and a separate .NET service can follow when the workflow needs them.
 
 ## Validation and deployment
 
