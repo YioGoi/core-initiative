@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.28.2",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=24"
   },
   "scripts": {
     "dev": "pnpm --parallel --filter '*-site' run dev",
@@ -14,9 +14,10 @@
     "dev:tool": "pnpm --filter tool-site dev",
     "typecheck": "pnpm -r run typecheck",
     "build": "pnpm -r --workspace-concurrency=1 --if-present run build",
-    "check": "pnpm typecheck && pnpm build",
+    "check": "pnpm test:contact && pnpm typecheck && pnpm build",
     "dev:agent": "pnpm --filter agent-site dev",
     "dev:reflection": "pnpm --filter reflection-site dev",
-    "dev:spoon": "pnpm --filter spoon-site dev"
+    "dev:spoon": "pnpm --filter spoon-site dev",
+    "test:contact": "node --test tests/contact.test.mjs"
   }
 }

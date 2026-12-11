@@ -8,43 +8,34 @@ The page and scene markup are server-rendered. Small client components enhance s
 
 ```mermaid
 flowchart TD
-    Core["Core / Next.js umbrella"] --> Config["common/config / brands and locales"]
-    Construct["Construct / Next.js frontend"] --> Config
-    Cookie["Cookie / Next.js design studio"] --> Config
-    Tool["Tool / Next.js software studio"] --> Config
-    Agent["Agent / Next.js AI studio"] --> Config
-    Reflection["Reflection / Next.js visibility studio"] --> Config
-    Spoon["Spoon / Next.js creative workshop"] --> Config
-    Spoon --> Playground["Browser-local SVG drawing / current"]
-    Reflection --> ReflectionPreview["Local message preview / current"]
-    Agent --> AgentPreview["Local message preview / current"]
-    Tool --> ToolPreview["Local message preview / current"]
-    Cookie --> CookiePreview["Local message preview / current"]
-    Construct --> Form["Contact form / implemented"]
-    Form --> Draft["Email draft or local preview / current"]
-    Form -. "Future API integration" .-> API["Shared ASP.NET Core contact API / planned"]
-    API -.-> Provider["Email provider / not selected"]
-    Provider -.-> Inbox["Configured shared inbox"]
+    Sites["Seven independent Next.js brand sites"] --> Form["Local brand form markup"]
+    Form --> Client["Shared delivery state and lazy Turnstile widget"]
+    Client --> Route["Same-origin POST /api/contact"]
+    Route --> Validate["Shared validation and fixed server-side brand routing"]
+    Validate --> Turnstile["Cloudflare token, hostname and action verification"]
+    Turnstile --> Resend["Resend notification with enquiry idempotency key"]
+    Resend --> Inbox["One configured inbox; customer address is Reply-To"]
 ```
 
-Solid edges show current behavior; dashed edges show planned delivery. A prepared email draft is not a server submission or delivery confirmation.
+This path is implemented but disabled by default; production credentials, canonical origins, hosting and a production inbox test remain deployment requirements. Local delivery verification is recorded in the contact guide. Disabled forms retain their original local preview/email draft. A provider accepting a request does not prove inbox delivery.
 
-## Next operational slice
+## Contact boundary
 
-A small ASP.NET Core API should receive and validate the originating brand, locale, visitor details, optional business, message and source path. Email credentials and recipient routing stay server-side. Configure a verified sender and set the visitor's address as Reply-To.
+The server fixes the originating brand and recipient rather than trusting browser-supplied routing. It validates origin, JSON content type, streamed byte count, locale, field types/lengths and a submission ID before any external call. A honeypot supplements Turnstile; the server checks the token result, exact hostname and brand-specific action. Cross-site requests and unconfigured preview deployments fail closed.
 
-The proposed `/api/contact` contract is not implemented. Choose the provider, delivery acceptance semantics, request limits, basic spam protection and production hosting before connecting the frontend. Prefer one configured shared inbox initially. Decide whether the browser reaches the API through a same-origin route/rewrite or an explicitly allowed origin.
+The provider receives one plain-text notification for the configured inbox, with the visitor’s validated email as Reply-To. There are no customer auto-replies, arbitrary recipients or user HTML. An idempotency key derived from brand, submission ID and normalized enquiry protects retries. Secrets, recipient routing and raw provider errors are not sent to the browser. The application does not persist or log enquiries; the email provider and destination mailbox still process and retain mail according to their account settings.
 
-Do not report success when provider handoff fails. A provider accepting a message does not prove inbox arrival. Define the client-facing response accordingly.
+The frontend preserves text on failure, prevents duplicate pending submissions and reports success only after provider acceptance. It resets the verification widget after an attempt; changing public delivery mode/site-key values requires a rebuild. No credentials means no provider call. The detailed configuration is in [contact delivery](contact-delivery.md).
 
 ## Deferred
 
-- Enquiry persistence, database selection and a team dashboard.
-- Retry jobs, mailbox synchronization and automated acknowledgement emails.
-- Shared unstyled form component extraction and cross-brand identity rollout.
-- Production deployment, DNS and domain-based mailbox configuration.
+- Enquiry persistence and an admin dashboard.
+- Delivery webhooks, retry jobs and mailbox synchronization.
+- Automated acknowledgement emails.
+- A separate ASP.NET Core API if future orchestration requires it.
+- Production hosting, request limits and production-domain inbox verification.
 
-These can be introduced as actual requirements emerge. Supabase is not part of the current setup.
+These can be introduced as requirements emerge. Supabase is not part of the current setup.
 
 ## Brand and product boundaries
 

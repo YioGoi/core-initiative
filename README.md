@@ -11,8 +11,8 @@ A monorepo for independently deployable brand sites. Core Initiative connects si
 - **Agent:** a local AI studio prototype with an opening aperture, selectable workflow study and human-handoff motion.
 - **Reflection:** a local visibility studio prototype with a panoramic reflected-light field, layered product parallax and three discovery perspectives.
 - **Spoon:** a local creative workshop prototype with sunrise/glass depth scenes, material studies and an interactive SVG playground.
-- **Contact:** Core, Construct, Cookie, Tool, Agent, Reflection and Spoon open an email draft when an address is configured. Without it, the forms offer a local message preview and copy action. They do not send or store submissions.
-- **Backend:** a shared ASP.NET Core contact service is the next integration. It is not implemented. No database or dashboard is required for the current frontend.
+- **Contact:** All seven forms support a shared server-side delivery path using Resend and server-validated Turnstile. It stays disabled until credentials, sender DNS and the destination inbox are configured. Disabled mode preserves the email-draft/local-preview behavior.
+- **Backend:** same-origin Next.js contact endpoints reuse one validation and email-delivery module. No database or dashboard is required. A separate .NET service remains an option if the workflow later needs it.
 - **Deployment:** local development and production builds work. Production hosting and DNS connections are not configured in this repository.
 
 ## Run locally
@@ -55,7 +55,8 @@ pnpm dev:reflection # Run Reflection only
 pnpm dev:spoon      # Run Spoon only
 pnpm typecheck      # Type-check shared config and all sites
 pnpm build          # Build all sites for production
-pnpm check          # Type checks and production builds
+pnpm test:contact   # Contact validation and delivery tests with mocked providers
+pnpm check          # Contact tests, type checks and production builds
 ```
 
 ## Repository map
@@ -71,7 +72,8 @@ core-initiative/
 ├── spoon-site/           # Creative workshop and interactive light playground
 ├── common/
 │   ├── config/           # Brand registry and locale definitions
-│   └── component/        # Reserved for future unstyled shared components
+│   ├── component/        # Shared footer behavior; future unstyled form elements
+│   └── contact/          # Shared form delivery, verification and locale feedback
 └── docs/
     ├── onboarding.md     # File-level orientation and first integration
     └── architecture.md   # Current behavior and planned boundaries
@@ -94,6 +96,7 @@ Each site consumes `@core-initiative/common/config`. Brand-specific styles stay 
 Changes go through task branches and reviewed pull requests. Read the [contribution workflow](CONTRIBUTING.md) before starting work.
 
 - [Quick onboarding](docs/onboarding.md)
+- [Contact delivery setup and launch verification](docs/contact-delivery.md)
 - [Architecture and integration boundaries](docs/architecture.md)
 - [Core umbrella prototype, motion and local setup](core-initiative-site/README.md)
 - [Construct implementation, contact setup and image provenance](construct-site/README.md)

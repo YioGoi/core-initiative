@@ -34,7 +34,7 @@ See the [engineering review](REVIEW.md) for completed checks, fixes and limits. 
 
 ## Contact and metadata
 
-Without `NEXT_PUBLIC_CONTACT_EMAIL`, the form shows and copies a local message preview. A configured public recipient opens an email-app draft. The site does not deliver or store submissions. Shared ASP.NET Core integration remains separate work.
+Delivery is disabled by default, preserving the local preview/copy and optional `NEXT_PUBLIC_CONTACT_EMAIL` email draft. Set up the shared same-origin Next.js sender using [the contact-delivery guide](../docs/contact-delivery.md) before enabling real submissions. The integration uses Resend and server-validated Turnstile; deployment-specific credentials, DNS, recipient routing and inbox receipt must be verified before enabling public forms. No separate .NET API or enquiry database is required for this first path.
 
 Localized metadata, canonical/hreflang, WebSite/WebPage structured data, sharing cards, robots and sitemap are included. Development, preview environments and loopback origins are noindex. The configured public origin is not a deployment claim.
 
