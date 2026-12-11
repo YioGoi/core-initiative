@@ -23,9 +23,11 @@ Open http://localhost:3003/nl. English and Turkish are available at `/en` and `/
 
 ## Motion
 
-The hero instrument aligns its rings with scroll. The first sticky study gathers separate modules into an enquiry-to-delivery workflow. The second opens and closes the interface, logic and connection layers with CSS perspective. Footer rings converge into one mark without an elastic reveal or extra scroll interception.
+The hero instrument aligns its rings with scroll. The first sticky study gathers separate modules into an enquiry-to-delivery workflow. The second opens and closes the interface, logic and connection layers with CSS perspective. Footer rings converge into one mark. At the native page bottom, a full-width landscape of rounded software modules opens under the wordmark. Different module surfaces suggest data, interfaces and processing; travelling signals connect them into a system. The landscape briefly holds, then closes. It is decorative artwork, not a live software dashboard.
 
 Motion enhancement uses native vertical scrolling, no reduced-motion preference and a root text size of at most 20 pixels. Desktop requires at least 700 CSS pixels in height. At widths of 900 CSS pixels or less, mobile motion starts at 600 CSS pixels in height and uses a vertical assembling workflow, shorter sticky scenes and a shallower architecture deck. Other layouts show complete, static compositions. Animation frames stop when settled or the document is hidden; listeners and the resize observer are removed on unmount. No audio, WebGL or animation library is used.
+
+The footer uses a bounded 2D canvas sequence with a pixel ratio capped at 1.5. Its unstyled lifecycle is shared with Agent through `common/component/footer-reveal.tsx`; the palette, module drawing and surface styling stay in Tool. Upward wheel, touch or keyboard input releases bottom following and pauses the scene without changing its height. Returning to the bottom closes it; leaving the footer rearms it. Reduced motion, enlarged text, expanded spacing and viewports shorter than 600 CSS pixels skip the reveal. Offscreen and hidden tabs stop the frame loop; all listeners and observers are removed on unmount. If a canvas context is unavailable, the footer remains usable without the decorative reveal.
 
 ## Contact and scope
 

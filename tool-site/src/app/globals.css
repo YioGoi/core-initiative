@@ -355,3 +355,15 @@ textarea::placeholder { color:#7d6d89; }
 .has-large-text .family-links>a { flex-wrap:wrap; }
 .has-large-text .button, .has-large-text .text-link { overflow-wrap:anywhere; }
 .has-large-text .footer-wordmark { font-size:29vw; }
+
+/* An opaque light caption surface preserves contrast during depth transforms. */
+.interface-bottom { background:#e8e3db; }
+
+/* A connected software landscape unfolds below the wordmark, then folds away. */
+.module-well { --module-size:clamp(19rem,32vw,27rem); position:relative; height:var(--reveal-height,0px); margin-inline:calc(-1*var(--gutter)); overflow:clip; pointer-events:none; contain:paint; background:#18161e; }
+.module-field { position:absolute; bottom:0; inset-inline:0; height:var(--module-size); overflow:hidden; isolation:isolate; background:#18161e; border-radius:calc((1 - var(--reveal-progress,0))*64px) calc((1 - var(--reveal-progress,0))*64px) 0 0; }
+.module-field canvas { display:block; width:100%; height:100%; opacity:clamp(0,calc(var(--reveal-progress,0)*2),1); }
+.module-seam { position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,#afa2ba66 20%,#d8dd9599 50%,#afa2ba66 80%,transparent); transform:scaleX(calc(.1 + var(--reveal-progress,0)*.9)); }
+.module-well[data-enabled=false] { height:0; }
+@media(max-width:600px) { .module-well { --module-size:19rem; } }
+@media(prefers-reduced-motion:reduce) { .module-well { height:0!important; } }

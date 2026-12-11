@@ -7,6 +7,7 @@ import { Arrow, PhaseInstrument, SeedMark, ToolMark } from "@/components/marks";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ContactForm } from "@/components/contact-form";
 import { ScrollExperience } from "@/components/scroll-experience";
+import { ModuleFooter } from "@/components/module-footer";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -112,6 +113,6 @@ export default async function Page({ params }: Props) {
 
       <section className="contact wrap" id="contact" aria-labelledby="contact-title"><div className="contact-intro"><p className="eyebrow">{c.contact.label}</p><h2 id="contact-title">{c.contact.title}</h2><p>{c.contact.description}</p><ToolMark className="contact-mark" /></div><ContactForm copy={c.contact} locale={locale} /></section>
     </main>
-    <footer className="tool-footer wrap"><div className="footer-resolution"><div className="footer-mark" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="1.5"><circle className="footer-ring footer-ring-0" cx="100" cy="100" r="74" strokeDasharray="310 465" /><circle className="footer-ring footer-ring-1" cx="100" cy="100" r="52" strokeDasharray="215 327" /><circle className="footer-ring footer-ring-2" cx="100" cy="100" r="30" strokeDasharray="125 189" /><circle cx="100" cy="100" r="3" fill="currentColor" /></svg></div><p>{c.footer.line}<span>{c.footer.end}</span></p><a href="#top" className="back-top" aria-label={c.footer.back}>↑</a></div><div className="footer-wordmark" aria-hidden="true">tool<span>.</span></div><div className="footer-bottom"><a href={localLink(brands.core.origin,locale)}>Tool by Core Initiative</a><span>{c.footer.rights}</span><span className="prototype-label"><i aria-hidden="true" />{c.footer.prototype}</span></div></footer>
+    <footer className="tool-footer wrap"><div className="footer-resolution"><div className="footer-mark" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="1.5"><circle className="footer-ring footer-ring-0" cx="100" cy="100" r="74" strokeDasharray="310 465" /><circle className="footer-ring footer-ring-1" cx="100" cy="100" r="52" strokeDasharray="215 327" /><circle className="footer-ring footer-ring-2" cx="100" cy="100" r="30" strokeDasharray="125 189" /><circle cx="100" cy="100" r="3" fill="currentColor" /></svg></div><p>{c.footer.line}<span>{c.footer.end}</span></p><a href="#top" className="back-top" aria-label={c.footer.back}>↑</a></div><div className="footer-wordmark" aria-hidden="true">tool<span>.</span></div><ModuleFooter /><div className="footer-bottom"><a href={localLink(brands.core.origin,locale)}>Tool by Core Initiative</a><span>{c.footer.rights}</span><span className="prototype-label"><i aria-hidden="true" />{c.footer.prototype}</span></div></footer>
   </ScrollExperience>;
 }

@@ -36,3 +36,13 @@ The review uses local browser and HTTP checks. axe leaves contrast items requiri
 - Temporary axe fixtures are removed before staging. They are not app dependencies. No collaboration brief source was changed, so its PDF/HTML is unchanged.
 
 References: [Google localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions), [Google noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing), [W3C reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
+
+## Connected module landscape — 10 December 2026
+
+A full-width footer reveal now assembles rounded software modules with interface, data and processing motifs. Signals travel between their ports before the landscape folds away. The small architecture caption also uses an opaque light surface to preserve mobile text contrast.
+
+The two footer scenes share an unstyled reveal lifecycle in `common/component/footer-reveal.tsx`; their painters, palettes and surface CSS remain independent. The lifecycle also releases following on upward keyboard and touch input.
+
+Production-build browser fixtures covered 1280 × 900 Dutch and 390 × 844 Turkish motion, simulated reduced motion in English, 320px enlarged text and expanded spacing, a short landscape viewport and an unavailable canvas context. Opening once at the native bottom, full-width coverage, upward-input release, stable paused height, return-to-bottom closure, uninterrupted closure and rearming all passed. All seven scenarios reported zero automated axe violations and no horizontal overflow after the Tool caption correction. Native-page keyboard End activation and the artwork were also inspected in the browser. Physical touch/device and native screen-reader testing remain outside this check.
+
+The final root `pnpm check` and whitespace validation passed. Temporary local fixtures are outside the repository; no audit dependency, backend integration or deployment was added.
