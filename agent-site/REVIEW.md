@@ -63,3 +63,13 @@ A decorative canvas circuit chamber now opens beneath the Agent wordmark on the 
 The sequence was inspected at 1280 × 720 and 390 × 844. Native-bottom activation, keyboard End, closure, rearming, upward-scroll release and return-to-bottom closure were exercised. An upward scroll pauses the chamber's height so the document does not shrink under the visitor; leaving the footer resets it. A 900 × 550 viewport verified the disabled/static branch. Reduced-motion, enlarged-text and expanded-spacing conditions are also checked in the source. Footer links remain outside the decorative canvas and no focus is moved by the animation.
 
 The pixel ratio is capped, motion is bounded, hidden/offscreen loops pause and all frames/listeners/observers have cleanup. During an uninterrupted reveal only, the bottom edge is followed programmatically; upward input releases it. This is separate from the page's ordinary scroll interpolation. The root `pnpm check` covers the new component.
+
+## Collective circuit field — 10 December 2026
+
+The central block island has been replaced by small peer circuits spanning the full canvas width on three perspective planes. Signals connect neighbouring chips and bridge depth layers; no live agent activity is implied.
+
+The two footer scenes share an unstyled reveal lifecycle in `common/component/footer-reveal.tsx`; their painters, palettes and surface CSS remain independent. The lifecycle also releases following on upward keyboard and touch input.
+
+Production-build browser fixtures covered 1280 × 900 Dutch and 390 × 844 Turkish motion, simulated reduced motion in English, 320px enlarged text and expanded spacing, a short landscape viewport and an unavailable canvas context. Opening once at the native bottom, full-width coverage, upward-input release, stable paused height, return-to-bottom closure, uninterrupted closure and rearming all passed. All seven scenarios reported zero automated axe violations and no horizontal overflow after the Tool caption correction. Native-page keyboard End activation and the artwork were also inspected in the browser. Physical touch/device and native screen-reader testing remain outside this check.
+
+The final root `pnpm check` and whitespace validation passed. Temporary local fixtures are outside the repository; no audit dependency, backend integration or deployment was added.

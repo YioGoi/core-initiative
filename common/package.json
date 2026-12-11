@@ -3,7 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { "./config": "./config/index.ts" },
-  "scripts": { "typecheck": "tsc --noEmit" },
-  "devDependencies": { "typescript": "5.9.3" }
+  "exports": {
+    "./config": "./config/index.ts",
+    "./component/footer-reveal": "./component/footer-reveal.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.3.0"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  }
 }
