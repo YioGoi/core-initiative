@@ -13,3 +13,10 @@ export const site = {
   origin: origin.origin,
   indexable: process.env.NODE_ENV === "production" && !local && !preview && process.env.NEXT_PUBLIC_SITE_INDEXING !== "disabled",
 };
+
+// Optional sibling origin for reviewing connected pages locally.
+const siblingOrigin = new URL(process.env.NEXT_PUBLIC_CORE_ORIGIN?.trim() || brands.core.origin);
+if (!["http:", "https:"].includes(siblingOrigin.protocol) || siblingOrigin.username || siblingOrigin.password || siblingOrigin.pathname !== "/" || siblingOrigin.search || siblingOrigin.hash) {
+  throw new Error("NEXT_PUBLIC_CORE_ORIGIN must be an HTTP(S) origin without credentials, a path, query or fragment.");
+}
+export const coreOrigin = siblingOrigin.origin;

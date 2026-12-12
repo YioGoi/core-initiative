@@ -141,6 +141,7 @@ h1 { font-size: clamp(5rem, 9.4vw, 9.1rem); letter-spacing: -.022em; line-height
 .service-row h3 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
 .service-row p { font-size: 1rem; color: #c0cfe1; max-width: 410px; }
 .service-detail { grid-column: 2; margin-top: 18px; font-size: .75rem; color: #94add0; }
+.service-detail > a { display: inline-flex; align-items: center; min-height: 44px; }
 .service-glyph { position: relative; width: 36px; height: 36px; display: block; border: 1px solid #b0c6e4; margin-top: 10px; }
 .service-glyph:after { content:""; position:absolute; inset:8px -9px -9px 8px; border:1px solid #6084f0; }
 .glyph-1:after { inset:8px; }.glyph-2 { transform:rotate(-12deg); }.glyph-2:after { inset:-7px 6px 6px -7px; }

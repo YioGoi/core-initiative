@@ -51,3 +51,15 @@ Localized metadata, canonical/hreflang, WebSite/WebPage structured data, sharing
 - [Asset and font provenance](ASSETS.md).
 
 Run `pnpm check` from the repository root after application changes.
+
+## Family story
+
+The first editorial chapter explains the origin of the six specialist brands, their independent visual languages and shared engineering foundation. It describes our own initiative, not a client commission or measured commercial results.
+
+- Dutch: `/nl/stories/een-kern-zes-werelden`
+- English: `/en/stories/one-core-six-worlds`
+- Turkish: `/tr/stories/bir-cekirdek-alti-dunya`
+
+The homepage links to the chapter. Each locale preserves the article when switching languages, with self-canonical metadata, reciprocal hreflang, Article/BreadcrumbList structured data and sitemap entries. The six identity cards are illustrations using existing marks and colours, not screenshots. Links open the actual studio sites.
+
+Construct’s service pages link to this chapter, which links back to both services and the preparation guide. Shared story routes live in `common/config/index.ts`. For a connected local preview, set `NEXT_PUBLIC_SITE_ORIGIN=http://localhost:3000` and `NEXT_PUBLIC_CONSTRUCT_ORIGIN=http://localhost:3001` in the ignored Core `.env.local`; set `NEXT_PUBLIC_CORE_ORIGIN=http://localhost:3000` in Construct’s ignored `.env.local`. Omit sibling-origin overrides in production. No credentials are needed; preview form delivery remains disabled.
