@@ -1,9 +1,10 @@
 import type {Metadata} from "next";
 import type {CSSProperties} from "react";
 import {notFound} from "next/navigation";
-import {brands,defaultLocale,isLocale,locales} from "@core-initiative/common/config";
+import {brands,defaultLocale,familyStoryPath,isLocale,locales} from "@core-initiative/common/config";
 import {site} from "@/config/site";
 import {content} from "@/lib/content";
+import {familyStoryContent} from "@/lib/family-story-content";
 import {CoreMark,BrandGlyph} from "@/components/marks";
 import {LanguageSwitcher} from "@/components/language-switcher";
 import {ContactForm} from "@/components/contact-form";
@@ -46,6 +47,7 @@ export default async function Page({params}:Props){
    </div></section>
    <section className="origin wrap" aria-labelledby="origin-title"><p className="eyebrow">{c.origin.label}</p><div className="origin-heading"><CoreMark/><h2 id="origin-title">{c.origin.title.map((line,i)=><span key={line} className={i===0?"muted-line":""}>{line}</span>)}</h2></div><div className="origin-bottom"><p>{c.origin.text}</p><span>{c.origin.note}</span></div></section>
    <section className="collective-section wrap" id="collective" aria-labelledby="collective-title"><div className="section-head"><div><p className="eyebrow">{c.collective.label}</p><h2 id="collective-title">{c.collective.title[0]}<br/><span>{c.collective.title[1]}</span></h2></div><p>{c.collective.text}</p></div><Collective copy={c.collective} locale={locale}/><p className="publication-note">{c.collective.note}</p></section>
+   <aside className="family-story-teaser wrap" aria-labelledby="story-teaser-title"><div><p className="eyebrow">{familyStoryContent[locale].name}</p><h2 id="story-teaser-title">{familyStoryContent[locale].teaser.title}</h2><p>{familyStoryContent[locale].teaser.text}</p></div><a className="core-button" href={familyStoryPath(locale)}>{familyStoryContent[locale].teaser.link}</a></aside>
    <section className="convergence" data-core-scene aria-labelledby="convergence-title"><div className="convergence-stage wrap" data-core-stage>
     <div className="convergence-depth" aria-hidden="true"><div className="convergence-orbit"/>{brandColours.map((colour,i)=><div className="convergence-petal" key={colour} style={{"--i":i,"--petal":colour} as CSSProperties}><BrandGlyph kind={i}/></div>)}<CoreMark/></div>
     <div className="convergence-copy"><p className="eyebrow">{c.convergence.label}</p><h2 id="convergence-title">{c.convergence.title[0]}<br/>{c.convergence.title[1]}</h2><p>{c.convergence.text}</p></div>

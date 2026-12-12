@@ -87,3 +87,34 @@ Chamber prompt:
 Automated accessibility checks complement keyboard, visual, reflow and motion review; they do not establish full accessibility conformance. Production hosting, Search Console/indexing and real-user performance still require validation on the deployed domain. Contact delivery and backend work are outside this review.
 
 References: [W3C image alternatives](https://www.w3.org/WAI/tutorials/images/decorative/), [Google localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions), [Google noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
+
+## Construct service pages
+
+The website and e-commerce service pages expand the studio homepage into distinct enquiry paths. Copy lives in `src/lib/website-service-content.ts` and `src/lib/webshop-service-content.ts`. Shared copy types live in `src/lib/service-types.ts`; `src/lib/service-paths.ts` owns the typed service IDs and translated slugs, and `src/lib/services.ts` connects those IDs to the locale dictionaries.
+
+| Service | Dutch | English | Turkish |
+| --- | --- | --- | --- |
+| Websites | `/nl/website-laten-maken` | `/en/website-design` | `/tr/web-sitesi-tasarimi` |
+| E-commerce | `/nl/webshop-laten-maken` | `/en/ecommerce-website-design` | `/tr/e-ticaret-sitesi-tasarimi` |
+
+Language switching preserves the selected service. Each translation has its own canonical URL, reciprocal language alternates, social metadata and a sitemap entry. Unsupported locale/slug combinations return 404. The sitemap contains three homepages, six service pages and three preparation-guide translations. Related-service links connect the two services in the current locale, and the homepage links from its corresponding service entries.
+
+Both pages reuse the existing contact delivery and preview behavior; they do not introduce a second backend or new credentials. E-commerce content describes a proposed client service, not a live shopping or payment feature on Construct. Its decorative product study reuses the AI-generated fictional synthesizer asset and identifies the image as a concept.
+
+Local review does not publish the pages or submit an updated sitemap to Search Console. The existing ceramics and synthesizer studies remain clearly identified as fictional concepts with AI-generated imagery.
+
+## Preparation guide
+
+The guide helps visitors prepare goals, content, visual assets, existing service details and a project outline. Online-store preparation adds product data, variants, stock, payments, shipping and daily management. Its copy is in `src/lib/preparation-guide-content.ts`; translated slugs are in `src/lib/preparation-guide-paths.ts`.
+
+- Dutch: `/nl/guides/website-webshop-voorbereiden`
+- English: `/en/guides/website-webshop-preparation`
+- Turkish: `/tr/guides/web-sitesi-eticaret-hazirlik`
+
+Both service pages link to the guide, which links back to both services in the current locale. Canonical URLs, language alternates, Article/BreadcrumbList schema, social metadata and sitemap entries follow the guide translations. Invalid locale/slug combinations return 404.
+
+The five-item checklist is a local reading aid. It sends nothing, does not persist across reloads or language navigation, and requires no account. Article text and native checklist controls are server rendered; the optional progress counter and reset action appear after hydration. The guide reuses Construct's footer and language switcher. It does not add a backend or publish changes.
+
+## Connection to the Core story
+
+Both service pages include a localized introduction to the family’s first editorial chapter on Core. The shared `familyStoryPath` helper keeps those destinations aligned with the Core routes. Set `NEXT_PUBLIC_CORE_ORIGIN=http://localhost:3000` only for local cross-site review; omit it in production to use `https://coreinitiative.nl`. Core links back to the two service pages and preparation guide. Run both development servers to review the complete local journey.

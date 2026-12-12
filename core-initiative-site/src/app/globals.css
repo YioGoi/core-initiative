@@ -268,3 +268,11 @@ p,a,button,label,small { overflow-wrap:anywhere; }
 .hero-aside { background:#090c10d9; box-shadow:0 0 22px 15px #090c10d9; }
 /* The light work surface needs a dark keyboard indicator. */
 .work-section :focus-visible { outline-color:#23434e; }
+
+/* Editorial entry to the shared family story. */
+.family-story-teaser { padding-block:70px; display:flex; align-items:center; justify-content:space-between; gap:45px; border-block:1px solid var(--line); background:#121920; }
+.family-story-teaser>div { max-width:750px; }
+.family-story-teaser h2 { font-size:clamp(2rem,3vw,3.3rem); margin-block:18px; }
+.family-story-teaser p { color:#b9c6ce; max-width:65ch; }
+.family-story-teaser>a { flex:none; }
+@media (max-width:760px) { .family-story-teaser { align-items:start; flex-direction:column; gap:28px; padding-block:50px; } }

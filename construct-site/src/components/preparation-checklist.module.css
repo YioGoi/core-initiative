@@ -1,0 +1,14 @@
+.checklist { padding: clamp(24px,4vw,48px); border: 1px solid #aebed1; background: #e5ecf4; scroll-margin-top: 115px; }
+.checklist h2 { font-size: clamp(2.2rem,4vw,3.3rem); max-width: 22ch; text-wrap: balance; }
+.intro { color: var(--muted); margin-top: 20px; }
+.checklist fieldset { border: 0; padding: 0; margin: 30px 0 0; min-width: 0; }
+.checklist label { display: flex; align-items: flex-start; gap: 18px; padding-block: 20px; border-top: 1px solid #aebed180; cursor: pointer; min-height: 44px; }
+.checklist input { flex: none; width: 20px; height: 20px; margin: 5px 0 0; accent-color: var(--blue); cursor: pointer; }
+.checklist input:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+.checklist label > span { min-width: 0; }
+.checklist strong { display: block; font-size: 1rem; font-weight: 650; }
+.checklist label span > span { display: block; color: var(--muted); font-size: .875rem; margin-top: 6px; }
+.status { min-height: 65px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; padding-top: 20px; border-top: 1px solid #aebed180; font-size: .875rem; }
+.status button { min-height: 44px; }
+.status button:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+@media (max-width: 520px) { .checklist label { gap: 14px; }.status { justify-content: flex-start; } }

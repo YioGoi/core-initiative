@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { brands, defaultLocale, isLocale, locales } from "@core-initiative/common/config";
 import { site } from "@/config/site";
 import { content } from "@/lib/content";
+import { servicePath } from "@/lib/service-paths";
 import { ElasticFooter } from "@/components/elastic-footer";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ContactForm } from "@/components/contact-form";
@@ -63,7 +64,7 @@ export default async function Page({ params }: Props) {
       <div className="dark-world">
         <section className="services section-space wrap" id="services" aria-labelledby="services-title">
           <div className="section-intro"><p className="eyebrow">{c.services.eyebrow}</p><h2 id="services-title">{lines(c.services.title)}</h2><p>{c.services.text}</p></div>
-          <div className="service-list">{c.services.items.map((item, i) => <article className="service-row" key={item.title}><span className={`service-glyph glyph-${i}`} aria-hidden="true" /><div><h3>{item.title}</h3><p>{item.text}</p><span className="service-detail">{item.detail}</span></div></article>)}</div>
+          <div className="service-list">{c.services.items.map((item, i) => <article className="service-row" key={item.title}><span className={`service-glyph glyph-${i}`} aria-hidden="true" /><div><h3>{item.title}</h3><p>{item.text}</p><span className="service-detail">{i < 2 ? <a href={servicePath(i === 0 ? "website" : "webshop", locale)}>{item.detail}</a> : item.detail}</span></div></article>)}</div>
         </section>
         <section className="example section-space wrap" aria-labelledby="example-title">
           <div className="example-intro"><div><p className="eyebrow">{c.example.eyebrow}</p><h2 id="example-title">{lines(c.example.title)}</h2></div><p>{c.example.text}</p></div>
