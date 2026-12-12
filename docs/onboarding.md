@@ -18,7 +18,7 @@ For Agent’s AI studio prototype, run `pnpm dev:agent` and open http://localhos
 
 For Reflection’s visibility studio prototype, run `pnpm dev:reflection` and open http://localhost:3005/nl. Its [guide](../reflection-site/README.md) explains the panoramic product scene, three-perspective example and independent visual direction.
 
-Before starting a task, read the [contribution workflow](../CONTRIBUTING.md). Work on a task branch and open a PR to `main`. In the current one-maintainer phase, the author can merge after required checks pass and review conversations are resolved. Once shared review is activated, a different human collaborator must approve it before merge.
+Before starting a task, read the [contribution workflow](../CONTRIBUTING.md). Work on a task branch and open a PR to `main`. Shared review is active: a different human collaborator with write access must approve the PR before merge, required checks must pass and review conversations must be resolved. New reviewable commits require another approval. `YioGoi` reviews `vtozkan`'s PRs; PRs authored by `YioGoi` require `vtozkan`'s approval. Merging does not deploy: the owner or authorized operator performs a separate release check and obtains explicit owner go-ahead before production.
 
 ## First tour
 

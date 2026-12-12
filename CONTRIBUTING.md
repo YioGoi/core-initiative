@@ -33,29 +33,38 @@ Keep the branch up to date with `main`. Resolve conflicts and rerun relevant val
 
 ## Review and merge
 
-### Current phase: one maintainer
+### Current phase: shared human review
 
-Until a second human collaborator has write access and the shared review workflow is activated, independent approval is optional. The PR author can merge their own PR after the required checks pass and review conversations are resolved. No separate owner approval is required during this phase.
+Shared review is active. Every PR to `main` requires at least **one approving review from another human collaborator with write access**. The author cannot approve their own PR. The current collaborators are `YioGoi` and `vtozkan`: `YioGoi` reviews `vtozkan`'s PRs, and `vtozkan` reviews PRs authored by `YioGoi`.
 
-### Shared review phase
-
-Before starting shared development, set the required approval count on `main` to **1** and update this guide to mark that phase active. This is a manual transition; adding a collaborator does not automatically change branch protection.
-
-Once activated, every PR requires approval from at least one other human collaborator with write access. The author cannot approve their own PR. Automated checks and AI-assisted reviews support the reviewer; they do not replace that approval. New changes invalidate earlier approvals, so request review again after updating the PR. A PR remains open when the required reviewer is unavailable.
+Automated checks and AI-assisted reviews support the human reviewer; they do not count as the required approval. New reviewable commits dismiss earlier approvals, so request another review after updating the PR. Keep the PR open if the required reviewer is unavailable; do not lower or bypass protection to finish a task.
 
 The reviewer should inspect the latest diff, verify the intended behavior and relevant checks, and raise actionable questions. Use Request changes when a change needs correction.
 
-### Merge requirements in both phases
+### Merge requirements
 
 Merge only when:
 
 1. The GitHub Actions `check` job has passed and the branch is up to date with `main`.
 2. All review conversations have been resolved.
-3. Any approval required by the active phase has been received.
+3. At least one other human collaborator has approved the latest reviewable version.
 
 Use **Squash and merge**, then delete the task branch. The resulting commit should describe the complete change. Start the next task from the updated `main`.
 
 `main` requires pull requests, status checks, and conversation resolution. These requirements apply to administrators too. Direct pushes, force pushes, deletion of `main`, and bypassing protection to finish a task are not part of this workflow.
+
+## Separate release review
+
+Merging a PR does not deploy it. Production remains a manual operation performed by the owner or an explicitly authorized release operator. Repository write access does not grant VPS access.
+
+Use two distinct checkpoints:
+
+1. **Before merge:** inspect the latest diff, run the relevant local/browser checks, wait for the required GitHub `check` job, resolve review conversations and obtain the other human collaborator's approval. Squash merge only after these requirements are met.
+2. **Before production:** the owner or authorized release operator reviews the exact merged `main` revision and intended application scope again. Confirm the reviewed source, production origins/indexing, form settings, affected page journeys and rollback version. Build from a clean copy of that revision, test the candidate without public traffic and obtain explicit owner go-ahead for that release before switching live traffic. A general PR approval does not authorize deployment.
+
+A second check is a separate release decision; it does not require a second GitHub approval on the same PR. An explicit owner release request already supplies deployment authorization for its stated scope; do not ask for it again unless that scope materially changes. Keep the existing release live if the release check fails or deployment authorization is missing. Do not copy local preview environment files into production or provide VPS credentials through PRs.
+
+After deployment, verify public HTTPS, affected pages and assets, canonical/hreflang, indexing, sitemaps and relevant form behavior. Record the source commit, image identifiers and verification results; retain the previous known-good release. See [production hosting](docs/production-hosting.md) for the existing build, verification and rollback commands.
 
 ## Validation
 

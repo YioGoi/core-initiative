@@ -14,4 +14,6 @@ Call out anything the reviewer should focus on, including setup changes, integra
 - [ ] Relevant checks are complete; application or shared-config changes pass `pnpm check`.
 - [ ] No secrets, local environment files, temporary audit assets or private collaboration material are included.
 
-Follow the active review phase in `CONTRIBUTING.md`. Independent approval is optional in the current one-maintainer phase. Once shared review is activated, another human collaborator must approve and new changes require a fresh review.
+Shared review is active: at least one other human collaborator must approve before merge. New reviewable commits dismiss previous approvals. AI-assisted review and CI do not replace the human approval.
+
+Merge does not deploy. A separate release check and explicit owner authorization are required before production changes; follow `CONTRIBUTING.md`.
