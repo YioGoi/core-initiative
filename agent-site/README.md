@@ -13,6 +13,18 @@ pnpm dev:agent
 
 Open http://localhost:3004/nl. English and Turkish are available at `/en` and `/tr`. The root route redirects to Dutch. No service account or configuration is required.
 
+## Business service page
+
+The business service has localized routes:
+
+- Dutch: `/nl/ai-agents-voor-bedrijven`
+- English: `/en/ai-agents-for-business`
+- Turkish: `/tr/isletmeler-icin-ai-agentlari`
+
+The home page links to this service from its expertise section. Language switching preserves the service destination. Copy lives in `src/lib/business-service-content.ts`; localized paths live in `src/lib/business-service-paths.ts`. The page explains three illustrative applications, human review, implementation steps and frequently asked questions. AI Team is identified as our own engineering project, rather than a customer case study.
+
+The service uses document-flow layouts and a bounded CSS entry animation, with a static reduced-motion alternative. It reuses the existing contact form and circuit footer without adding a backend or invoking an AI model. Each translation has its own canonical URL, reciprocal language alternates, Service and BreadcrumbList structured data, a sharing image and a sitemap entry. Local preview remains noindex; deployment is a separate step.
+
 ## Prototype scope
 
 - A dimensional aperture opens with native scrolling.
