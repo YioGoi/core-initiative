@@ -88,7 +88,18 @@ export default async function PreparationGuidePage({ params }: Props) {
         <article className={styles.article} aria-labelledby="guide-title">
           <PreparationChecklist copy={c.checklist} />
           <section className={styles.chapter} id="website" aria-labelledby="website-title"><p className="eyebrow">01 / Construct</p><h2 id="website-title">{c.common.title}</h2><p className={styles.chapterIntro}>{c.common.intro}</p>{c.common.items.map(item => <div className={styles.topic} key={item.title}><h3>{item.title}</h3><p>{item.text}</p><ul>{item.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></div>)}</section>
-          <section className={`${styles.chapter} ${styles.shop}`} id="webshop" aria-labelledby="webshop-title"><p className="eyebrow">02 / Construct</p><h2 id="webshop-title">{c.shop.title}</h2><p className={styles.chapterIntro}>{c.shop.intro}</p>{c.shop.items.map(item => <div className={styles.topic} key={item.title}><h3>{item.title}</h3><p>{item.text}</p><ul>{item.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></div>)}</section>
+          <section className={`${styles.chapter} ${styles.shop}`} id="webshop" aria-labelledby="webshop-title">
+            <p className="eyebrow">02 / Construct</p>
+            <h2 id="webshop-title">{c.shop.title}</h2>
+            <p className={styles.chapterIntro}>{c.shop.intro}</p>
+            {c.shop.items.map(item => <div className={styles.topic} key={item.title}><h3>{item.title}</h3><p>{item.text}</p><ul>{item.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></div>)}
+            <aside className={styles.shopService} id="webshop-service" aria-labelledby="webshop-service-title">
+              <p className={`eyebrow ${styles.shopServiceLabel}`}>{c.shop.service.label}</p>
+              <h3 id="webshop-service-title">{c.shop.service.title}</h3>
+              <p className={styles.shopServiceText}>{c.shop.service.text}</p>
+              <a className={`button ${styles.shopServiceLink}`} href={servicePath("webshop", locale)}>{c.shop.service.link}</a>
+            </aside>
+          </section>
           <section className={styles.chapter} id="planning" aria-labelledby="planning-title"><p className="eyebrow">03 / Construct</p><h2 id="planning-title">{c.planning.title}</h2><div className={styles.paragraphs}>{c.planning.paragraphs.map(p => <p key={p}>{p}</p>)}</div></section>
           <section className={styles.chapter} id="first-conversation" aria-labelledby="conversation-title"><p className="eyebrow">04 / Construct</p><h2 id="conversation-title">{c.start.title}</h2><ol className={styles.brief}>{c.start.questions.map(question => <li key={question}>{question}</li>)}</ol><p className={styles.accessNote}>{c.start.note}</p></section>
           <section className={styles.sources} aria-labelledby="sources-title"><h2 id="sources-title">{c.labels.sources}</h2><p>{c.sourcesNote}</p><a href="https://help.shopify.com/en/manual/products/add-update-products">{c.sourceLink} — Shopify</a></section>

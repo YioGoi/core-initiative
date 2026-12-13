@@ -41,6 +41,13 @@
 .shop > :global(.eyebrow) { color: #b7cbea; }
 .shop .chapterIntro,.shop .topic > p,.shop .topic li { color: #c0cfe1; }
 .shop .topic { border-color: #93afcf4d; }
+.shopService { margin-top: 45px; padding-top: 30px; border-top: 1px solid #93afcf4d; scroll-margin-top: 120px; }
+.shopServiceLabel { color: #b7cbea; margin-bottom: 18px; }
+.shopService h3 { font-size: clamp(1.9rem,3vw,2.7rem); max-width: 24ch; line-height: 1.12; text-wrap: balance; }
+.shopServiceText { margin-top: 20px; color: #c0cfe1; max-width: 60ch; }
+.shopServiceLink { max-width: 100%; margin-top: 24px; border-color: #a9bed9; color: #eef3f8; background: #dbe8f40a; text-align: center; }
+.shopServiceLink:hover { background: #dbe8f41c; border-color: #eef3f8; }
+.shop .shopServiceLink:focus-visible { outline-color: #eef3f8; }
 .paragraphs { margin-top: 30px; color: var(--muted); }
 .paragraphs p + p { margin-top: 25px; }
 .brief { margin: 30px 0 0; padding: 25px 25px 25px 50px; border: 1px solid #9db0c8; background: #e5ecf4; }

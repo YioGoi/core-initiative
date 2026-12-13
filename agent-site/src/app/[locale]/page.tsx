@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { brands, defaultLocale, isLocale, locales } from "@core-initiative/common/config";
 import { content } from "@/lib/content";
+import { businessServiceContent } from "@/lib/business-service-content";
+import { businessServicePath } from "@/lib/business-service-paths";
+import serviceStyles from "./[service]/business-service.module.css";
 import { site } from "@/config/site";
 import { AgentMark, CoreMark, Portal } from "@/components/marks";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -29,6 +32,7 @@ export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const c = content[locale];
+  const service = businessServiceContent[locale].homeTeaser;
   const family = [brands.tool, brands.cookie, brands.construct];
   const websiteId = `${site.origin}/#website`;
   const graph = { "@context": "https://schema.org", "@graph": [
@@ -56,7 +60,7 @@ export default async function Page({ params }: Props) {
 
       <section className="flow-sequence" id="in-motion" data-motion-scene aria-labelledby="flow-title"><div className="flow-stage wrap" data-motion-stage><div className="flow-heading"><div><p className="eyebrow">{c.flow.label}</p><h2 id="flow-title">{c.flow.title}</h2></div><p>{c.flow.description}</p></div><WorkflowStudy copy={c.flow} /></div></section>
 
-      <section className="services wrap" id="expertise" aria-labelledby="services-title"><div className="section-heading"><p className="eyebrow">{c.services.label}</p><h2 id="services-title">{c.services.title}</h2><p>{c.services.intro}</p></div><div className="service-list">{c.services.items.map((service,i) => <article className={`service-row service-${i}`} key={service.title}><div className="service-symbol" aria-hidden="true"><i /><i /><i /></div><div><h3>{service.title}</h3><span className="service-detail">{service.detail}</span></div><p>{service.text}</p></article>)}</div></section>
+      <section className="services wrap" id="expertise" aria-labelledby="services-title"><div className="section-heading"><p className="eyebrow">{c.services.label}</p><h2 id="services-title">{c.services.title}</h2><p>{c.services.intro}</p></div><div className="service-list">{c.services.items.map((service,i) => <article className={`service-row service-${i}`} key={service.title}><div className="service-symbol" aria-hidden="true"><i /><i /><i /></div><div><h3>{service.title}</h3><span className="service-detail">{service.detail}</span></div><p>{service.text}</p></article>)}</div><aside className={serviceStyles.homeTeaser}><div><h3>{service.title}</h3><p>{service.text}</p></div><a className="button button-dark" href={businessServicePath(locale)}>{service.link}</a></aside></section>
 
       <section className="product-section wrap" id="ai-team" aria-labelledby="product-title"><div className="product-copy"><p className="eyebrow">{c.product.label}</p><h2 id="product-title">{c.product.title}<span aria-hidden="true">/</span></h2><p className="product-intro">{c.product.intro}</p><p>{c.product.text}</p><a className="button button-dark" href="https://www.yigit-dogan.dev/projects#ai-team" target="_blank" rel="noopener noreferrer">{c.product.action}<span className="sr-only"> ({c.product.external})</span></a><p className="product-scope">{c.product.scope}</p></div><figure className="product-record"><div className="record-top"><span className="label">{c.product.status}</span><AgentMark /></div><div className="record-heading"><span className="label">AI TEAM</span><p>{c.product.record}</p></div><ol className="record-steps">{c.product.roles.map((role,i) => <li key={role}><span className="record-check" aria-hidden="true">{i === 3 ? <span /> : <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m3 8 3 3 7-7" /></svg>}</span><span>{role}</span></li>)}</ol><div className="record-result"><span className="label">{c.product.ready}</span><p>{c.product.noAuto}</p></div><figcaption>{c.product.note}</figcaption></figure></section>
 

@@ -8,7 +8,7 @@ export interface PreparationGuideCopy {
   hero: { eyebrow: string; title: string; intro: string; note: string; action: string };
   checklist: { title: string; intro: string; progress: string; reset: string; items: { id: string; title: string; text: string }[] };
   common: { title: string; intro: string; items: GuideItem[] };
-  shop: { title: string; intro: string; items: GuideItem[] };
+  shop: { title: string; intro: string; items: GuideItem[]; service: { label: string; title: string; text: string; link: string } };
   planning: { title: string; paragraphs: string[] };
   start: { title: string; questions: string[]; note: string };
   related: { title: string; text: string };
@@ -158,7 +158,13 @@ export const preparationGuideContent = {
             "Zijn er gegevens die je wilt overzetten, of koppelingen met administratie of voorraad?"
           ]
         }
-      ]
+      ],
+      "service": {
+        "label": "De volgende stap",
+        "title": "Van je productlijst naar je eigen webshop.",
+        "text": "Construct brengt je productinformatie, ontwerp en techniek samen. Bekijk hoe we een webshop opbouwen rond je assortiment, de bestelroute en het dagelijkse beheer.",
+        "link": "Een webshop laten maken"
+      }
     },
     "planning": {
       "title": "Spreek ook af wat eerst komt.",
@@ -328,7 +334,13 @@ export const preparationGuideContent = {
             "Is there data to migrate, or a connection to accounting or stock management?"
           ]
         }
-      ]
+      ],
+      "service": {
+        "label": "The next step",
+        "title": "From your product list to your own online store.",
+        "text": "Construct brings your product information, design and development together. Explore how we build an online store around your range, checkout journey and everyday management.",
+        "link": "Explore our e-commerce service"
+      }
     },
     "planning": {
       "title": "Agree on what comes first.",
@@ -498,7 +510,13 @@ export const preparationGuideContent = {
             "Taşınacak veriler veya muhasebe ve stok yönetimiyle bağlantı gerekiyor mu?"
           ]
         }
-      ]
+      ],
+      "service": {
+        "label": "Sonraki adım",
+        "title": "Ürün listenden kendi e-ticaret sitene.",
+        "text": "Construct, ürün bilgilerini, tasarımı ve yazılımı bir araya getirir. Ürünlerini sunan, sipariş sürecini ve günlük yönetimi gözeten bir mağazayı nasıl kurguladığımızı incele.",
+        "link": "E-ticaret tasarım hizmetini incele"
+      }
     },
     "planning": {
       "title": "Önce ne gerektiğini de konuşalım.",
