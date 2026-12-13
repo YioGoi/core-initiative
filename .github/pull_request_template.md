@@ -14,6 +14,6 @@ Call out anything the reviewer should focus on, including setup changes, integra
 - [ ] Relevant checks are complete; application or shared-config changes pass `pnpm check`.
 - [ ] No secrets, local environment files, temporary audit assets or private collaboration material are included.
 
-Shared review is active: at least one other human collaborator must approve before merge. New reviewable commits dismiss previous approvals. AI-assisted review and CI do not replace the human approval.
+Owner-led review is active: collaborator PRs require `YioGoi`'s approving human review. Owner-authored PRs do not require collaborator approval. All PRs still require CI and resolved conversations. New reviewable commits dismiss previous approvals; AI-assisted review does not replace required owner approval.
 
 Merge does not deploy. A separate release check and explicit owner authorization are required before production changes; follow `CONTRIBUTING.md`.

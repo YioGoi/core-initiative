@@ -4,7 +4,7 @@ Seven independent Next.js containers run on one Linux VPS. Caddy handles host-ba
 
 ## Release boundaries
 
-- Build from a reviewed, checked commit. Production changes follow the same PR and squash-merge workflow as application changes. Shared review requires another human collaborator's approval.
+- Build from a reviewed, checked commit. Production changes follow the same PR and squash-merge workflow as application changes. Collaborator-authored PRs require owner approval; owner-authored PRs do not depend on collaborator approval. Required CI and conversation resolution apply to everyone.
 - Merge does not deploy. Before switching public traffic, perform the separate release check in [CONTRIBUTING](../CONTRIBUTING.md): confirm the exact merged revision, application scope, production configuration, candidate verification and rollback source, and obtain explicit owner authorization for that release. Repository write access alone does not grant VPS access.
 - Build Linux/amd64 images outside the VPS using `deployment/build.py`. Runtime Resend and Turnstile secrets never enter Docker build arguments or image layers.
 - Each brand has its own process, network, cache volume, resource limit and environment file. A compromised container is not equivalent to a separate VPS; move customers requiring stronger isolation to their own host.
