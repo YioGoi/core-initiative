@@ -33,29 +33,49 @@ Keep the branch up to date with `main`. Resolve conflicts and rerun relevant val
 
 ## Review and merge
 
-### Current phase: one maintainer
+### Current policy: owner-led review
 
-Until a second human collaborator has write access and the shared review workflow is activated, independent approval is optional. The PR author can merge their own PR after the required checks pass and review conversations are resolved. No separate owner approval is required during this phase.
+`YioGoi` is the repository owner and release decision maker. `vtozkan` contributes through task branches and pull requests.
 
-### Shared review phase
+- PRs authored by `vtozkan` require an approving human review from `YioGoi` before merge.
+- PRs authored by `YioGoi` do not require approval from `vtozkan`. The owner may merge an owner-authored PR after the required checks and review conversations are complete and a merge is authorized.
+- `.github/CODEOWNERS` assigns the whole repository, including the ownership file itself, to `@YioGoi`. Required code-owner review identifies the reviewer for collaborator changes.
+- AI-assisted reviews and automated checks support review; they do not supply the human approval required for a collaborator's PR.
+- New reviewable commits dismiss earlier approvals. Keep a collaborator's PR open until the owner has approved the latest reviewable version.
 
-Before starting shared development, set the required approval count on `main` to **1** and update this guide to mark that phase active. This is a manual transition; adding a collaborator does not automatically change branch protection.
+The GitHub configuration separates the owner review exception from the protections that apply to everyone:
 
-Once activated, every PR requires approval from at least one other human collaborator with write access. The author cannot approve their own PR. Automated checks and AI-assisted reviews support the reviewer; they do not replace that approval. New changes invalidate earlier approvals, so request review again after updating the PR. A PR remains open when the required reviewer is unavailable.
+1. Branch protection requires a PR, a successful GitHub Actions `check` from the expected app, an up-to-date branch, resolved conversations and linear history. It applies to administrators; force pushes and deletion of `main` remain disabled. The baseline PR approval count is zero because review is enforced by the separate ruleset.
+2. The `Owner review for collaborator PRs` branch ruleset requires one approval, code-owner review and stale-approval dismissal on `main`. Only `YioGoi` has its PR-only review exception. It grants no exception to the independent CI or direct-push protections.
+
+GitHub applies that exception to the account performing the merge, rather than filtering by PR author. Use it only for owner-authored PRs. When merging a collaborator's PR, `YioGoi` must submit an actual approving review first; do not use the exception to skip that review. Never self-approve a PR.
 
 The reviewer should inspect the latest diff, verify the intended behavior and relevant checks, and raise actionable questions. Use Request changes when a change needs correction.
 
-### Merge requirements in both phases
+### Merge requirements
 
 Merge only when:
 
 1. The GitHub Actions `check` job has passed and the branch is up to date with `main`.
 2. All review conversations have been resolved.
-3. Any approval required by the active phase has been received.
+3. For a collaborator-authored PR, `YioGoi` has approved the latest reviewable version. Owner-authored PRs do not depend on collaborator approval.
 
 Use **Squash and merge**, then delete the task branch. The resulting commit should describe the complete change. Start the next task from the updated `main`.
 
-`main` requires pull requests, status checks, and conversation resolution. These requirements apply to administrators too. Direct pushes, force pushes, deletion of `main`, and bypassing protection to finish a task are not part of this workflow.
+`main` requires pull requests, status checks, and conversation resolution. These requirements apply to administrators too. Direct pushes, force pushes and deletion of `main` are prohibited. The documented owner review exception is the only permitted exception; do not relax any other protection to complete a task.
+
+## Separate release review
+
+Merging a PR does not deploy it. Production remains a manual operation performed by the owner or an explicitly authorized release operator. Repository write access does not grant VPS access.
+
+Use two distinct checkpoints:
+
+1. **Before merge:** inspect the latest diff, run the relevant local/browser checks, wait for the required GitHub `check` job, resolve review conversations and obtain owner approval when the PR is collaborator-authored. Squash merge only after these requirements are met.
+2. **Before production:** the owner or authorized release operator reviews the exact merged `main` revision and intended application scope again. Confirm the reviewed source, production origins/indexing, form settings, affected page journeys and rollback version. Build from a clean copy of that revision, test the candidate without public traffic and obtain explicit owner go-ahead for that release before switching live traffic. A general PR approval does not authorize deployment.
+
+A second check is a separate release decision; it does not require a second GitHub approval on the same PR. An explicit owner release request already supplies deployment authorization for its stated scope; do not ask for it again unless that scope materially changes. Keep the existing release live if the release check fails or deployment authorization is missing. Do not copy local preview environment files into production or provide VPS credentials through PRs.
+
+After deployment, verify public HTTPS, affected pages and assets, canonical/hreflang, indexing, sitemaps and relevant form behavior. Record the source commit, image identifiers and verification results; retain the previous known-good release. See [production hosting](docs/production-hosting.md) for the existing build, verification and rollback commands.
 
 ## Validation
 
