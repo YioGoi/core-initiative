@@ -89,3 +89,8 @@
   .serviceLinks { grid-template-columns: 1fr; gap: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { .paper { animation: none; } }
+
+.decisionGuide { margin-top: 32px; border-left: 2px solid #7391b7; padding-left: 22px; }
+.decisionGuide h3 { font-size: 1.6rem; line-height: 1.25; }
+.decisionGuide p { margin-top: 16px; color: var(--muted); }
+.decisionGuide a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; text-underline-offset: 5px; }
