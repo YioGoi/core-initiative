@@ -97,7 +97,7 @@ The website and e-commerce service pages expand the studio homepage into distinc
 | Websites | `/nl/website-laten-maken` | `/en/website-design` | `/tr/web-sitesi-tasarimi` |
 | E-commerce | `/nl/webshop-laten-maken` | `/en/ecommerce-website-design` | `/tr/e-ticaret-sitesi-tasarimi` |
 
-Language switching preserves the selected service. Each translation has its own canonical URL, reciprocal language alternates, social metadata and a sitemap entry. Unsupported locale/slug combinations return 404. The sitemap contains three homepages, six service pages and three preparation-guide translations. Related-service links connect the two services in the current locale, and the homepage links from its corresponding service entries.
+Language switching preserves the selected service. Each translation has its own canonical URL, reciprocal language alternates, social metadata and a sitemap entry. Unsupported locale/slug combinations return 404. The sitemap contains three homepages, six service pages and six guide translations. Related-service links connect the two services in the current locale, and the homepage links from its corresponding service entries.
 
 Both pages reuse the existing contact delivery and preview behavior; they do not introduce a second backend or new credentials. E-commerce content describes a proposed client service, not a live shopping or payment feature on Construct. Its decorative product study reuses the AI-generated fictional synthesizer asset and identifies the image as a concept.
 
@@ -118,3 +118,13 @@ The five-item checklist is a local reading aid. It sends nothing, does not persi
 ## Connection to the Core story
 
 Both service pages include a localized introduction to the family’s first editorial chapter on Core. The shared `familyStoryPath` helper keeps those destinations aligned with the Core routes. Set `NEXT_PUBLIC_CORE_ORIGIN=http://localhost:3000` only for local cross-site review; omit it in production to use `https://coreinitiative.nl`. Core links back to the two service pages and preparation guide. Run both development servers to review the complete local journey.
+
+## Website decision guide
+
+The second guide compares building a site yourself, working with a studio and commissioning design/development. It explains the division of work, ongoing responsibilities and visibility without fixed prices or ranking guarantees. Copy lives in `src/lib/website-decision-content.ts`; localized routes live in `src/lib/website-decision-paths.ts`.
+
+- Dutch: `/nl/guides/zelf-website-maken-of-laten-maken`
+- English: `/en/guides/build-your-own-website-or-hire`
+- Turkish: `/tr/guides/web-sitesini-kendin-yapmak-mi-yaptirmak-mi`
+
+The website service and preparation guide link to this article. It links back to both services, the preparation guide and the Core family story. The comparison is a native table in a labelled, keyboard-focusable scrolling region on narrow screens. FAQs use native disclosures. The article reuses Construct's guide styles, language switcher and footer; it adds no backend or tracking. Each translation has a canonical, reciprocal alternates, Article/BreadcrumbList schema, sharing metadata and a sitemap entry. The existing preparation-guide routes remain available.

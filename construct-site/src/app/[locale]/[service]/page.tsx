@@ -9,6 +9,8 @@ import { Seed, SquareMark } from "@/components/marks";
 import { site, coreOrigin } from "@/config/site";
 import { familyStoryTeaser } from "@/lib/family-story-content";
 import { content } from "@/lib/content";
+import { websiteDecisionContent } from "@/lib/website-decision-content";
+import { websiteDecisionPath } from "@/lib/website-decision-paths";
 import { preparationGuideContent } from "@/lib/preparation-guide-content";
 import { preparationGuidePath } from "@/lib/preparation-guide-paths";
 import { relatedServiceLabels, serviceContent } from "@/lib/services";
@@ -185,7 +187,7 @@ export default async function ConstructServicePage({ params }: Props) {
       </section>
 
       <aside className={`${styles.guideTeaser} wrap`} aria-labelledby="preparation-title">
-        <div><p className="eyebrow">{preparation.labels.name}</p><h2 id="preparation-title">{preparation.teaser.title}</h2><p>{preparation.teaser.text}</p></div>
+        <div><p className="eyebrow">{preparation.labels.name}</p><h2 id="preparation-title">{preparation.teaser.title}</h2><p>{preparation.teaser.text}</p>{id === "website" && <a className={styles.decisionLink} href={websiteDecisionPath(locale)}>{websiteDecisionContent[locale].related.link}</a>}</div>
         <a className="button button-dark" href={preparationGuidePath(locale)}>{preparation.teaser.link}</a>
       </aside>
 

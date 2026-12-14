@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { brands, defaultLocale, isLocale, locales } from "@core-initiative/common/config";
 import { ElasticFooter } from "@/components/elastic-footer";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { WebsiteDecisionGuide } from "@/components/website-decision-guide";
+import { websiteDecisionContent } from "@/lib/website-decision-content";
+import { websiteDecisionPath, websiteDecisionPaths, websiteDecisionSlugs } from "@/lib/website-decision-paths";
 import { PreparationChecklist } from "@/components/preparation-checklist";
 import { SquareMark } from "@/components/marks";
 import { site } from "@/config/site";
@@ -16,26 +19,30 @@ import styles from "./preparation-guide.module.css";
 type Props = { params: Promise<{ locale: string; guide: string }> };
 
 function resolvePage(locale: string, guide: string) {
-  if (!isLocale(locale) || guide !== preparationGuideSlugs[locale]) notFound();
-  return { locale, copy: preparationGuideContent[locale] };
+  if (!isLocale(locale)) notFound();
+  if (guide === websiteDecisionSlugs[locale]) return { kind: "decision" as const, locale, copy: websiteDecisionContent[locale] };
+  if (guide === preparationGuideSlugs[locale]) return { kind: "preparation" as const, locale, copy: preparationGuideContent[locale] };
+  notFound();
 }
 
 export const dynamicParams = false;
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
-  return isLocale(params.locale) ? [{ guide: preparationGuideSlugs[params.locale] }] : [];
+  return isLocale(params.locale) ? [preparationGuideSlugs[params.locale], websiteDecisionSlugs[params.locale]].map(guide => ({ guide })) : [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const values = await params;
-  const { locale, copy } = resolvePage(values.locale, values.guide);
-  const path = preparationGuidePath(locale);
+  const { locale, copy, kind } = resolvePage(values.locale, values.guide);
+  const pathForLocale = kind === "decision" ? websiteDecisionPath : preparationGuidePath;
+  const path = pathForLocale(locale);
+  const paths = kind === "decision" ? websiteDecisionPaths : preparationGuidePaths;
   const socialLocales = { nl: "nl_NL", en: "en_GB", tr: "tr_TR" };
   const image = { url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: "Construct — Web & e-commerce" };
   return {
     metadataBase: new URL(site.origin), title: copy.meta.title, description: copy.meta.description,
     robots: { index: site.indexable, follow: site.indexable },
-    alternates: { canonical: path, languages: { ...preparationGuidePaths, "x-default": preparationGuidePath(defaultLocale) } },
+    alternates: { canonical: path, languages: { ...paths, "x-default": pathForLocale(defaultLocale) } },
     openGraph: { type: "article", title: copy.meta.title, description: copy.meta.description, url: path, siteName: site.name, locale: socialLocales[locale], alternateLocale: locales.filter(language => language !== locale).map(language => socialLocales[language]), images: [image] },
     twitter: { card: "summary_large_image", title: copy.meta.title, description: copy.meta.description, images: [image] },
   };
@@ -43,7 +50,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PreparationGuidePage({ params }: Props) {
   const values = await params;
-  const { locale, copy: c } = resolvePage(values.locale, values.guide);
+  const resolved = resolvePage(values.locale, values.guide);
+  if (resolved.kind === "decision") return <WebsiteDecisionGuide locale={resolved.locale} />;
+  const { locale, copy: c } = resolved;
+  const decision = websiteDecisionContent[locale].related;
   const base = content[locale];
   const home = `/${locale}`;
   const pageUrl = new URL(preparationGuidePath(locale), site.origin).href;
@@ -100,7 +110,7 @@ export default async function PreparationGuidePage({ params }: Props) {
               <a className={`button ${styles.shopServiceLink}`} href={servicePath("webshop", locale)}>{c.shop.service.link}</a>
             </aside>
           </section>
-          <section className={styles.chapter} id="planning" aria-labelledby="planning-title"><p className="eyebrow">03 / Construct</p><h2 id="planning-title">{c.planning.title}</h2><div className={styles.paragraphs}>{c.planning.paragraphs.map(p => <p key={p}>{p}</p>)}</div></section>
+          <section className={styles.chapter} id="planning" aria-labelledby="planning-title"><p className="eyebrow">03 / Construct</p><h2 id="planning-title">{c.planning.title}</h2><div className={styles.paragraphs}>{c.planning.paragraphs.map(p => <p key={p}>{p}</p>)}</div><aside className={styles.decisionGuide} aria-labelledby="decision-guide-title"><h3 id="decision-guide-title">{decision.title}</h3><p>{decision.text}</p><a href={websiteDecisionPath(locale)}>{decision.link}</a></aside></section>
           <section className={styles.chapter} id="first-conversation" aria-labelledby="conversation-title"><p className="eyebrow">04 / Construct</p><h2 id="conversation-title">{c.start.title}</h2><ol className={styles.brief}>{c.start.questions.map(question => <li key={question}>{question}</li>)}</ol><p className={styles.accessNote}>{c.start.note}</p></section>
           <section className={styles.sources} aria-labelledby="sources-title"><h2 id="sources-title">{c.labels.sources}</h2><p>{c.sourcesNote}</p><a href="https://help.shopify.com/en/manual/products/add-update-products">{c.sourceLink} — Shopify</a></section>
         </article>
